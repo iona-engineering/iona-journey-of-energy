@@ -4,7 +4,7 @@
    attribute; switching language re-fetches that language's JSON
    dictionary and rewrites every tagged node in place. */
 
-import { getSupabase } from './lib/supabaseClient.js';
+import { getSupabaseLite as getSupabase } from './lib/supabaseLite.js';
 import { readLocalContent } from './lib/localContent.js';
 import { readLocalImages } from './lib/imageContent.js';
 import { readLocalBucket } from './lib/adminStore.js';

@@ -190,15 +190,15 @@ const SURFACE_RECIPES = {
    ambientCG set Murat supplied (downsampled to 1K for the web). */
 const RECIPE_MAPS = {
   stone: {
-    map: '/textures/concrete034/color.jpg',
-    normalMap: '/textures/concrete034/normal_gl.jpg',
-    roughnessMap: '/textures/concrete034/roughness.jpg',
+    map: '/textures/concrete034/color.webp',
+    normalMap: '/textures/concrete034/normal_gl.webp',
+    roughnessMap: '/textures/concrete034/roughness.webp',
     repeat: 0.35, normalScale: 0.55,
   },
   shellStone: {
-    map: '/textures/concrete034/color.jpg',
-    normalMap: '/textures/concrete034/normal_gl.jpg',
-    roughnessMap: '/textures/concrete034/roughness.jpg',
+    map: '/textures/concrete034/color.webp',
+    normalMap: '/textures/concrete034/normal_gl.webp',
+    roughnessMap: '/textures/concrete034/roughness.webp',
     repeat: 0.35, normalScale: 0.55,
   },
   // porcelain: { normalMap: '/textures/ceramic/normal.jpg', roughnessMap: '/textures/ceramic/roughness.jpg', repeat: 0.5, normalScale: 0.3 },
@@ -2020,7 +2020,7 @@ export default function GltfTwinScene() {
                   Served locally from public/hdri/ (same file drei's "studio"
                   preset would fetch from its CDN) so lighting never depends on
                   a third-party host being reachable. */}
-              <Environment files="/hdri/studio_small_03_1k.hdr" environmentIntensity={1.05} />
+              <Environment files="/hdri/studio_small_03_512.hdr" environmentIntensity={1.05} />
               {/* One key light survives, and only to shape: a clay render with
                   no directional term has no form. Kept on keyLightRef because
                   Rig aims its shadow camera at the site bounds. */}

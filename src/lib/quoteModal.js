@@ -1,4 +1,4 @@
-import { getSupabase } from './supabaseClient.js';
+import { getSupabaseLite as getSupabase } from './supabaseLite.js';
 import { localizePath } from './langPath.js';
 import { renderSuccessCard } from './successCard.js';
 

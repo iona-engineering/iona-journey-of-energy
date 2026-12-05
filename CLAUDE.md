@@ -62,6 +62,12 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 - **`serve` applies those header rules to `404` responses too**, because they match on the request path. Requesting an asset URL before it is deployed therefore teaches Cloudflare to cache a 404 for the full TTL, and it keeps serving that 404 after the file lands. Probe with a query string (`?x=1`) — a different cache key — or just wait. See `LESSONS.md`.
 - **Changing an unhashed asset's content means changing its filename.** Same URL always means same bytes; that is what keeps a purge from ever being necessary.
 
+## Performance (2026-12-05)
+
+- **Visitor pages never load `@supabase/supabase-js`.** They use `src/lib/supabaseLite.js`, a ~2 KB fetch wrapper over PostgREST that mimics the chain syntax actually used (`from().select().in()/.eq().maybeSingle()`, `insert()`, `insert().select().single()`). The full client (`supabaseClient.js`) is only for the admin app. If a visitor page needs a new query shape, extend supabaseLite — importing `supabaseClient.js` from `i18n.js`, `quoteModal.js` or a `src/pages/main-*.js` puts ~217 KB back on every page. Check with `grep -l GoTrueClient dist/assets/*.js` → only `AdminApp-*.js` should match.
+- `client-*.js` in `dist/assets` is **react-dom**, not Supabase — it's pulled in lazily by the desktop-only 3D hero.
+- Fonts ship as `.woff2` (preloaded) with the old `.woff` kept as a CSS fallback. The 3D hero's environment map is `hdri/studio_small_03_512.hdr` (422 KB, was the 1.6 MB 1k file) and the Concrete034 maps are WebP.
+
 ## Verifying the SEO skeleton
 
 `npm run verify:seo` (or `node scripts/verify-seo.mjs http://localhost:4599` against a local `serve dist`) reads `sitemap.xml`, fetches every URL in it, and checks three things: each URL is a real `200` (not a redirect), each `canonical` points at itself, and every `hreflang` pair references back. That last one is the silent killer — Google ignores a whole hreflang cluster when the references don't reciprocate, with no error anywhere. Run it after any change to pages, languages or URLs, and after a deploy.

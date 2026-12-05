@@ -1,7 +1,7 @@
 import { initFadeIn, initThemeToggle, initSiteSearch, initMobileNav, initSmoothScroll, initPageCurtain, initFooterCurve, initDnaScroll } from '../common.js';
 import { initI18n, initLangSwitcher } from '../i18n.js';
 import { initQuoteModal } from '../lib/quoteModal.js';
-import { getSupabase } from '../lib/supabaseClient.js';
+import { getSupabaseLite as getSupabase } from '../lib/supabaseLite.js';
 import { readLocalBucket } from '../lib/adminStore.js';
 import { openAnnouncementModal } from '../lib/announcements.js';
 
