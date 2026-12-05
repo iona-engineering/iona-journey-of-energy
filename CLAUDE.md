@@ -65,6 +65,7 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 ## Performance (2026-12-05)
 
 - **Visitor pages never load `@supabase/supabase-js`.** They use `src/lib/supabaseLite.js`, a ~2 KB fetch wrapper over PostgREST that mimics the chain syntax actually used (`from().select().in()/.eq().maybeSingle()`, `insert()`, `insert().select().single()`). The full client (`supabaseClient.js`) is only for the admin app. If a visitor page needs a new query shape, extend supabaseLite — importing `supabaseClient.js` from `i18n.js`, `quoteModal.js` or a `src/pages/main-*.js` puts ~217 KB back on every page. Check with `grep -l GoTrueClient dist/assets/*.js` → only `AdminApp-*.js` should match.
+- **Railway region is `ams` (Amsterdam)** since 2026-12-05 — it was `iad` (Virginia), which alone cost ~450 ms of TTFB for Turkish visitors (HTML TTFB went ~570 ms → ~100 ms). Don't move it back to a US region. Railway's own edge CDN (`cdn` setting) was tried with `htmlCaching: force` and never returned a HIT behind Cloudflare, so it is **off**; HTML is not edge-cached anywhere, and doesn't need to be — Cloudflare-cached static files arrive in ~80–100 ms, so uncached HTML at ~100–200 ms is already near the floor.
 - `client-*.js` in `dist/assets` is **react-dom**, not Supabase — it's pulled in lazily by the desktop-only 3D hero.
 - Fonts ship as `.woff2` (preloaded) with the old `.woff` kept as a CSS fallback. The 3D hero's environment map is `hdri/studio_small_03_512.hdr` (422 KB, was the 1.6 MB 1k file) and the Concrete034 maps are WebP.
 
