@@ -39,8 +39,8 @@ useGLTF.preload(modelSrc, DRACO_DECODER_PATH);
    design-r01/assets/models): duvar (perde) ve tabliye tipi. */
 const MIXER_WALL_SRC = '/models/mixer-wall.glb';
 const MIXER_DECK_SRC = '/models/mixer-deck.glb';
-useGLTF.preload(MIXER_WALL_SRC);
-useGLTF.preload(MIXER_DECK_SRC);
+useGLTF.preload(MIXER_WALL_SRC, DRACO_DECODER_PATH);
+useGLTF.preload(MIXER_DECK_SRC, DRACO_DECODER_PATH);
 
 /* Uzak kopya açılmadıysa yerel kopyaya geç. Zaten yereldeysek false döner —
    o durumda gerçekten yüklenemiyor demektir, hata ekranı gösterilir. */
@@ -867,8 +867,8 @@ function FeedPipeGapFill() {
 
 const Model = memo(function Model({ plantRootRef, onReady, onSelect, onReset, selected, flowActive, cutawayOpen }) {
   const { scene: cachedScene } = useGLTF(modelSrc, DRACO_DECODER_PATH);
-  const { scene: mixerWallScene } = useGLTF(MIXER_WALL_SRC);
-  const { scene: mixerDeckScene } = useGLTF(MIXER_DECK_SRC);
+  const { scene: mixerWallScene } = useGLTF(MIXER_WALL_SRC, DRACO_DECODER_PATH);
+  const { scene: mixerDeckScene } = useGLTF(MIXER_DECK_SRC, DRACO_DECODER_PATH);
   const scene = useMemo(() => new THREE.Group(), []);
   
   const materialsRef = useRef(new Map());

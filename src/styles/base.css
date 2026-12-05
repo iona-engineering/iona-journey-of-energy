@@ -2713,3 +2713,23 @@ html {
     }
 }
 
+
+/* Yavaş bağlantıda 3D yerine gösterilen poster (src/components/DigitalTwin/mount.jsx,
+   renderLitePoster). .twin-viewport sınıfı sayesinde yüksekliği gerçek 3D alanıyla
+   aynı kurallardan gelir; poster sağa yaslanır, çünkü masaüstünde model sağda. */
+#hero .twin-lite { position: relative; overflow: hidden; }
+#hero .twin-lite picture, #hero .twin-lite img { display: block; width: 100%; height: 100%; }
+#hero .twin-lite img { object-fit: cover; object-position: right center; }
+#hero .twin-lite-button {
+  position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.25rem; min-height: 44px;
+  border: 1px solid #dde6dc; border-radius: 999px;
+  background: rgba(255, 255, 255, .92); color: #247335;
+  font: 500 .875rem/1 inherit; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(32, 46, 37, .12);
+  transition: background .2s, color .2s;
+}
+#hero .twin-lite-button:hover, #hero .twin-lite-button:focus-visible { background: #247335; color: #fff; }
+#hero .twin-lite-button .material-symbols-outlined { font-size: 1.15rem; }
+@media (min-width: 768px) { #hero .twin-lite-button { left: auto; right: 2rem; transform: none; } }
