@@ -452,5 +452,11 @@
   "news.page.eyebrow": "Neuigkeiten & Veranstaltungen",
   "news.page.title": "Ankündigungen",
   "news.page.lead": "Aktuelle Neuigkeiten, Messeauftritte und Unternehmensmeldungen von IONA.",
-  "news.page.empty": "Noch keine Ankündigungen."
+  "news.page.empty": "Noch keine Ankündigungen.",
+  "seo.title.home": "IONA Engineering | Biogasanlagen-Planung & schlüsselfertige EPC-Biogaslösungen",
+  "seo.title.services": "Schlüsselfertige Biogasanlagen & Ingenieurleistungen | IONA Engineering",
+  "seo.title.about": "Über uns | IONA Engineering – Biogas-Ingenieurbüro, Türkei",
+  "seo.title.industries": "Branchen: Biogas aus Landwirtschafts-, Tierhaltungs- & Lebensmittelabfällen | IONA",
+  "seo.title.contact": "Kontakt & Angebot anfordern | IONA Engineering Biogas",
+  "seo.title.ionaflux": "IonaFlux – App zur Überwachung von Biogasanlagen | IONA Engineering"
 }

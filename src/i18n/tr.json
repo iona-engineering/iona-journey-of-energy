@@ -602,5 +602,11 @@
   "news.page.eyebrow": "Haberler & Etkinlikler",
   "news.page.title": "Duyurular",
   "news.page.lead": "IONA'dan en güncel haberler, fuar katılımları ve şirket duyuruları.",
-  "news.page.empty": "Henüz duyuru bulunmuyor."
+  "news.page.empty": "Henüz duyuru bulunmuyor.",
+  "seo.title.home": "İONA Mühendislik | Biyogaz Tesisi Tasarımı ve Anahtar Teslim Biyogaz Çözümleri",
+  "seo.title.services": "Biyogaz Tesisi Kurulumu ve Mühendislik Hizmetleri | İONA Mühendislik",
+  "seo.title.about": "Hakkımızda | İONA Mühendislik – Ankara Biyogaz Mühendislik Firması",
+  "seo.title.industries": "Sektörler: Tarım, Hayvancılık ve Gıda Atığından Biyogaz | İONA Mühendislik",
+  "seo.title.contact": "İletişim ve Teklif Al | İONA Mühendislik Biyogaz, Ankara",
+  "seo.title.ionaflux": "IonaFlux – Biyogaz Tesisi İzleme Uygulaması | İONA Mühendislik"
 }

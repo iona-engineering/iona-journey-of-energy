@@ -610,5 +610,11 @@
   "news.page.eyebrow": "News & Events",
   "news.page.title": "Announcements",
   "news.page.lead": "The latest news, trade fair appearances and company announcements from IONA.",
-  "news.page.empty": "No announcements yet."
+  "news.page.empty": "No announcements yet.",
+  "seo.title.home": "IONA Engineering | Biogas Plant Design & Turnkey EPC Biogas Solutions",
+  "seo.title.services": "Turnkey Biogas Plants & Engineering Services | IONA Engineering",
+  "seo.title.about": "About Us | IONA Engineering – Biogas Engineering Company, Türkiye",
+  "seo.title.industries": "Industries: Biogas from Agricultural, Livestock & Food Waste | IONA Engineering",
+  "seo.title.contact": "Contact & Request a Quote | IONA Engineering Biogas",
+  "seo.title.ionaflux": "IonaFlux – Biogas Plant Monitoring App | IONA Engineering"
 }

@@ -452,5 +452,11 @@
   "news.page.eyebrow": "समाचार और कार्यक्रम",
   "news.page.title": "घोषणाएँ",
   "news.page.lead": "IONA की ताज़ा ख़बरें, प्रदर्शनियों में भागीदारी और कंपनी घोषणाएँ।",
-  "news.page.empty": "अभी कोई घोषणा नहीं है।"
+  "news.page.empty": "अभी कोई घोषणा नहीं है।",
+  "seo.title.home": "IONA Engineering | बायोगैस प्लांट डिज़ाइन और टर्नकी EPC बायोगैस समाधान",
+  "seo.title.services": "टर्नकी बायोगैस प्लांट और इंजीनियरिंग सेवाएँ | IONA Engineering",
+  "seo.title.about": "हमारे बारे में | IONA Engineering – बायोगैस इंजीनियरिंग कंपनी",
+  "seo.title.industries": "क्षेत्र: कृषि, पशुधन और खाद्य अपशिष्ट से बायोगैस | IONA Engineering",
+  "seo.title.contact": "संपर्क करें और कोटेशन माँगें | IONA Engineering बायोगैस",
+  "seo.title.ionaflux": "IonaFlux – बायोगैस प्लांट मॉनिटरिंग ऐप | IONA Engineering"
 }

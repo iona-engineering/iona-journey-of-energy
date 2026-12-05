@@ -58,7 +58,7 @@ export const PAGES = [
     path: '/',
     i18n: true,
     jsonLd: true,
-    title: { prefix: 'IONA Engineering | ', key: 'home.hero.slide1_title' },
+    title: { prefix: '', key: 'seo.title.home' },
     desc: { keys: ['home.hero.slide1_sub'], trKeep: true }
   },
   {
@@ -66,35 +66,35 @@ export const PAGES = [
     path: '/teknoloji.html',
     i18n: true,
     faq: 'services.faq',
-    title: { prefix: 'IONA - ', key: 'nav.services' },
+    title: { prefix: '', key: 'seo.title.services' },
     desc: { keys: ['services.intro.title', 'services.intro.body1'] }
   },
   {
     file: 'hakkimizda.html',
     path: '/hakkimizda.html',
     i18n: true,
-    title: { prefix: 'IONA - ', key: 'nav.about' },
+    title: { prefix: '', key: 'seo.title.about' },
     desc: { keys: ['about.hero.body'] }
   },
   {
     file: 'etki.html',
     path: '/etki.html',
     i18n: true,
-    title: { prefix: 'IONA - ', key: 'nav.industries' },
+    title: { prefix: '', key: 'seo.title.industries' },
     desc: { keys: ['industries.hero.body'] }
   },
   {
     file: 'iletisim.html',
     path: '/iletisim.html',
     i18n: true,
-    title: { prefix: 'IONA - ', key: 'nav.contact' },
+    title: { prefix: '', key: 'seo.title.contact' },
     desc: { keys: ['contact.hero.body'] }
   },
   {
     file: 'ionaflux.html',
     path: '/ionaflux.html',
     i18n: true,
-    title: { prefix: 'IONA - ', key: 'nav.ionaflux' },
+    title: { prefix: '', key: 'seo.title.ionaflux' },
     desc: { keys: ['flux.hero.body'], trKeep: true }
   },
   {

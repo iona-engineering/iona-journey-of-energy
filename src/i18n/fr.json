@@ -452,5 +452,11 @@
   "news.page.eyebrow": "Actualités et événements",
   "news.page.title": "Annonces",
   "news.page.lead": "Les dernières actualités, participations à des salons et annonces d'IONA.",
-  "news.page.empty": "Aucune annonce pour l'instant."
+  "news.page.empty": "Aucune annonce pour l'instant.",
+  "seo.title.home": "IONA Engineering | Conception d’Unités de Biogaz et Solutions EPC Clés en Main",
+  "seo.title.services": "Unités de Biogaz Clés en Main et Services d’Ingénierie | IONA Engineering",
+  "seo.title.about": "À Propos | IONA Engineering – Ingénierie Biogaz, Turquie",
+  "seo.title.industries": "Secteurs : Biogaz Issu de Déchets Agricoles, d’Élevage et Alimentaires | IONA",
+  "seo.title.contact": "Contact et Demande de Devis | IONA Engineering Biogaz",
+  "seo.title.ionaflux": "IonaFlux – Application de Suivi d’Unités de Biogaz | IONA Engineering"
 }

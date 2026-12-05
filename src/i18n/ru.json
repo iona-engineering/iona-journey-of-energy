@@ -452,5 +452,11 @@
   "news.page.eyebrow": "Новости и события",
   "news.page.title": "Объявления",
   "news.page.lead": "Последние новости, участие в выставках и объявления компании IONA.",
-  "news.page.empty": "Объявлений пока нет."
+  "news.page.empty": "Объявлений пока нет.",
+  "seo.title.home": "IONA Engineering | Проектирование биогазовых установок и EPC под ключ",
+  "seo.title.services": "Биогазовые установки под ключ и инжиниринговые услуги | IONA Engineering",
+  "seo.title.about": "О нас | IONA Engineering – инжиниринг биогазовых установок, Турция",
+  "seo.title.industries": "Отрасли: биогаз из сельскохозяйственных, животноводческих и пищевых отходов | IONA",
+  "seo.title.contact": "Контакты и запрос предложения | IONA Engineering Биогаз",
+  "seo.title.ionaflux": "IonaFlux – приложение для мониторинга биогазовых установок | IONA Engineering"
 }

@@ -452,5 +452,11 @@
   "news.page.eyebrow": "Noticias y eventos",
   "news.page.title": "Anuncios",
   "news.page.lead": "Las últimas noticias, participaciones en ferias y anuncios de IONA.",
-  "news.page.empty": "Todavía no hay anuncios."
+  "news.page.empty": "Todavía no hay anuncios.",
+  "seo.title.home": "IONA Engineering | Diseño de Plantas de Biogás y Soluciones EPC Llave en Mano",
+  "seo.title.services": "Plantas de Biogás Llave en Mano y Servicios de Ingeniería | IONA Engineering",
+  "seo.title.about": "Sobre Nosotros | IONA Engineering – Ingeniería de Biogás, Turquía",
+  "seo.title.industries": "Sectores: Biogás de Residuos Agrícolas, Ganaderos y Alimentarios | IONA",
+  "seo.title.contact": "Contacto y Solicitud de Presupuesto | IONA Engineering Biogás",
+  "seo.title.ionaflux": "IonaFlux – App de Monitorización de Plantas de Biogás | IONA Engineering"
 }
