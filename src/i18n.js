@@ -16,6 +16,7 @@ import { applyThemeVars } from './lib/themeVars.js';
 import { reorderSections } from './lib/sectionLayout.js';
 import { pickFrameTarget } from './lib/imageFrameTarget.js';
 import { langFromPath, samePageInLang } from './lib/langPath.js';
+import { setImgSrc } from './lib/imgSrc.js';
 
 export const LANGS = [
   { code: 'tr', label: 'Türkçe' },
@@ -61,7 +62,7 @@ function applyImageOverrides(images) {
     if (!patch) return;
     const isImg = el.tagName === 'IMG';
     if (patch.src) {
-      if (isImg) el.src = patch.src;
+      if (isImg) setImgSrc(el, patch.src);
       else el.style.backgroundImage = `url(${JSON.stringify(patch.src).slice(1, -1)})`;
     }
     if (patch.posX !== undefined && patch.posY !== undefined) {

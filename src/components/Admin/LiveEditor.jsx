@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { canonicalImgSrc } from '../../lib/imgSrc.js';
 import { getSupabase } from '../../lib/supabaseClient.js';
 import { writeLocalContent } from '../../lib/localContent.js';
 import { writeLocalImages, clearLocalImages } from '../../lib/imageContent.js';
@@ -320,7 +321,7 @@ export default function LiveEditor({ onLogout }) {
         return 'full';
       };
       imageOriginalsRef.current[key] = {
-        src: isImg ? (el.currentSrc || el.src) : bgSrc,
+        src: isImg ? canonicalImgSrc(el) : bgSrc,
         isBackground: !isImg,
         posX,
         posY,

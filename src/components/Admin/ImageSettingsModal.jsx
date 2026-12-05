@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { uploadImage } from '../../lib/imageUpload.js';
 import { pickFrameTarget } from '../../lib/imageFrameTarget.js';
+import { setImgSrc } from '../../lib/imgSrc.js';
 import ModalFooter from './ModalFooter.jsx';
 import MediaPickerModal from './MediaPickerModal.jsx';
 
@@ -124,7 +125,7 @@ export default function ImageSettingsModal({ imgKey, pageId, position, initial, 
     draftRef.current = { ...draftRef.current, src: url };
     if (targetEl) {
       if (isBackground) targetEl.style.backgroundImage = `url(${JSON.stringify(url).slice(1, -1)})`;
-      else targetEl.src = url;
+      else setImgSrc(targetEl, url);
     }
     setPreviewSrc(url);
   }
@@ -162,7 +163,7 @@ export default function ImageSettingsModal({ imgKey, pageId, position, initial, 
         if (initial.src) targetEl.style.backgroundImage = `url(${JSON.stringify(initial.src).slice(1, -1)})`;
       } else {
         targetEl.style.objectPosition = value;
-        if (initial.src) targetEl.src = initial.src;
+        if (initial.src) setImgSrc(targetEl, initial.src);
       }
       targetEl.style.transform = initial.scale && initial.scale !== 1 ? `scale(${initial.scale})` : '';
       if (!isBackground) targetEl.style.objectFit = initial.objectFit || '';

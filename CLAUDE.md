@@ -37,6 +37,8 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
   `~/.iona-3d/.venv/bin/python` → `ImageOps.exif_transpose(im)` then `im.save(dst, 'WEBP', quality=82, method=6)`.
   **`exif_transpose` is not optional** — phone photos carry an EXIF rotation flag that WebP does not preserve, so skipping it publishes sideways images.
 - Photos are referenced from two places, and a rename has to cover both: `<img src>` in the `.html` files, **and** `/images/equipment/*.webp` inside `GltfTwinScene.jsx` (the Digital Twin's detail cards) plus one `bannerImage` in `src/i18n.js`. A grep over `*.html` alone will miss 17 references.
+- **Photos have mobile variants** (2026-12-05): `<name>-800w.webp` / `<name>-1200w.webp` next to the original, wired up with `srcset` + `sizes` on the `<img>`. Run `python3 scripts/responsive_images.py` after adding a photo — it's idempotent. A rename must also cover the `srcset` attribute and the variant files.
+- **Never set an `<img>`'s image with `el.src = …`.** With `srcset` present the browser ignores `src`, so the change silently doesn't show. Use `setImgSrc(el, url)` from `src/lib/imgSrc.js` (it drops `srcset`/`sizes` first) and `canonicalImgSrc(el)` to read the full-size URL — `currentSrc` returns whichever variant the browser picked.
 
 ## Icons (Material Symbols)
 
