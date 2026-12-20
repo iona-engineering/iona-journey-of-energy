@@ -41,7 +41,7 @@ hreflang canlıda çalışıyor.
 - [ ] Every page ships ~390 kB of JS: ~167 kB is `@supabase/supabase-js` (pulled in by `quoteModal` → `supabaseClient`) and ~221 kB is the shared gsap/lenis/common/i18n chunk. The Supabase cost is currently hidden behind the 1.5 s preloader, so it is not perceptible — only worth attacking if the preloader ever goes away.
 - [ ] Build warns that `dist/assets/scene-utils-*.js` is ~737 kB minified — consider dynamic `import()` / manual chunking for the Three.js scene code per Vite's own suggestion.
 - [ ] Deploys must run from the WSL-native copy `~/.iona-web-deploy`, never `railway up` straight from `/mnt/c` — it uploads NUL-filled files and the build dies on a bogus syntax error (see LESSONS.md, 2026-09-19). Worth scripting as `npm run deploy` so nobody rediscovers it.
-- [ ] `railway.json` (Config as Code) is deprecated; Railway warns on every command and stops honouring it **2026-12-01**. Migrate to `.railway/railway.ts` with `railway config migrate` before then.
+- [x] `railway.json` (Config as Code) removed on 2026-12-20; the same settings now live on the Railway service.
 - [ ] Decide whether the admin panel's Supabase content overrides should stay on in production. They are on (`VITE_SUPABASE_URL`/`ANON_KEY` are set) and `site_content` has `home` + `hakkimizda` rows dated 2026-09-09/09-11 from an older working copy — so the live homepage text may not match what's in `index.html` here. `teknoloji` has no row, so the new Hizmetler copy is served straight from the markup.
 - [x] Hotspots retargeted on 2026-09-19 from the removed teknoloji.html showcase to the homepage's Digital Twin hero — the one 3D scene the site still has (`HOTSPOT_PAGE` in `src/i18n.js`).
 

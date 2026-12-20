@@ -14,6 +14,8 @@ Both disable SPA fallback; `serve`'s flag is unambiguous (`-s` enables it, omitt
 `serve` redirects `/page.html` → `/page` by default. It lands on the right page, so it's not a bug, but it's an unrequested URL-shape change on a project whose whole complaint was "unexpected redirects." Turned off so every request resolves directly with no hop at all.
 
 ## `railway.json` pinning `builder` + `startCommand`
+**Superseded 2026-12-20:** file removed, identical values written to the Railway service settings because Railway stops reading `railway.json` on 2027-01-01.
+
 Guards against a stale Railway dashboard setting (e.g. from before this project had a `start` script) silently overriding `package.json`. Doesn't fully solve it — a manually-set dashboard Start Command still wins — but it makes the intended deploy config reviewable in the repo instead of invisible.
 
 ## `src/lib/pages.js` as single source of truth for page id/label/path

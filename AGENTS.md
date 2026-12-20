@@ -8,9 +8,9 @@ The site has five real pages plus an admin tool (`index`, `teknoloji`, `hakkimiz
 
 This matters because a static host that assumes "one entry point, client-side routing" (the default for most CRA/Vite-SPA templates) will rewrite every unmatched request to `index.html`. That is exactly wrong for this project and was the root cause of the Railway navigation bug (see `LESSONS.md`).
 
-## Why `railway.json` exists
+## Where the Railway build/start config lives
 
-Railway services can get their build/start configuration from three places, in order of precedence: dashboard manual overrides > `railway.json`/`railway.toml` in the repo > Nixpacks auto-detection. Before this project had an explicit `start` script, Railway likely auto-detected it as a static site and used its own default static server behavior (SPA-style fallback). Adding a `start` script to `package.json` alone doesn't guarantee Railway picks it up if the dashboard or Nixpacks' cached detection disagrees — `railway.json` pins `builder` and `startCommand` in code so the deploy config is reviewable and reproducible instead of living only in a dashboard setting nobody can see from the repo. It does **not** override a manually-set dashboard Start Command — that still wins if one was set by hand, which is why `CLAUDE.md`'s deploy-fix checklist tells you to go check the dashboard, not just assume the file fixes it.
+On the Railway service itself, since 2026-12-20 (Railway stops honouring `railway.json` on 2027-01-01, so the file was removed): builder `NIXPACKS`, build command `npm run build`, start command `npm start`. Do not clear the start command: without it Railway may detect a static site and use its own SPA-style fallback, which rewrites every unmatched request to `index.html` (the navigation bug in `LESSONS.md`). Check it in the dashboard (Service → Settings) or with the Railway CLI/MCP.
 
 ## Why `serve`, not `sirv-cli`
 
