@@ -430,7 +430,7 @@
 <div class="bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)] p-8 md:p-10">
 <div class="mb-8">
 <span class="font-label-caps text-label-caps text-[var(--text-muted)]" data-i18n="home.calc.waste_label">Atık Türü</span>
-<div id="biogaz-atik-pills" role="group" aria-label="Atık türü" class="flex flex-wrap gap-2.5 mt-3">
+<div id="biogaz-atik-pills" role="group" aria-label="Atık Türü" data-i18n-aria-label="home.calc.waste_label" class="flex flex-wrap gap-2.5 mt-3">
 <button type="button" class="biogaz-atik-pill" data-waste="cattle" aria-pressed="true" data-i18n="home.calc.waste_cattle">Büyükbaş Hayvan Gübresi</button>
 <button type="button" class="biogaz-atik-pill" data-waste="poultry" aria-pressed="false" data-i18n="home.calc.waste_poultry">Kanatlı Gübresi</button>
 <button type="button" class="biogaz-atik-pill" data-waste="silage" aria-pressed="false" data-i18n="home.calc.waste_silage">Tarımsal / Mısır Silajı</button>
@@ -462,22 +462,22 @@
 </svg>
 <div>
 <span class="font-label-caps text-label-caps text-[var(--text-muted)]" data-i18n="home.calc.out_power">Tahmini Kurulu Güç</span>
-<span class="font-headline-md text-headline-md text-[var(--brand)] mt-1 block" id="biogaz-out-power" aria-live="polite" aria-atomic="true">— kWe</span>
+<span class="font-headline-md text-headline-md text-[var(--brand)] mt-1 block" id="biogaz-out-power" aria-live="polite" aria-atomic="true">—</span>
 </div>
 </div>
 <div class="bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)] p-6 flex flex-col justify-between">
 <span class="font-label-caps text-label-caps text-[var(--text-muted)]" data-i18n="home.calc.out_electricity">Yıllık Elektrik Üretimi</span>
-<span class="font-headline-md text-headline-md text-[var(--brand)] mt-3" id="biogaz-out-electricity">— MWh/yıl</span>
+<span class="font-headline-md text-headline-md text-[var(--brand)] mt-3" id="biogaz-out-electricity">—</span>
 <div class="iona-fill-bar-track mt-3"><div class="iona-fill-bar-fill" id="biogaz-out-electricity-bar"></div></div>
 </div>
 <div class="bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)] p-6 flex flex-col justify-between">
 <span class="font-label-caps text-label-caps text-[var(--text-muted)]" data-i18n="home.calc.out_thermal">Geri Kazanılan Termal Isı</span>
-<span class="font-headline-md text-headline-md text-[var(--brand)] mt-3" id="biogaz-out-thermal">— kWth</span>
+<span class="font-headline-md text-headline-md text-[var(--brand)] mt-3" id="biogaz-out-thermal">—</span>
 <div class="iona-fill-bar-track mt-3"><div class="iona-fill-bar-fill" id="biogaz-out-thermal-bar"></div></div>
 </div>
 <div class="bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)] p-6 flex flex-col justify-between">
 <span class="font-label-caps text-label-caps text-[var(--text-muted)]" data-i18n="home.calc.out_co2">Yıllık CO₂ Azaltımı</span>
-<span class="font-headline-md text-headline-md text-[var(--brand)] mt-3" id="biogaz-out-co2">— Ton/yıl</span>
+<span class="font-headline-md text-headline-md text-[var(--brand)] mt-3" id="biogaz-out-co2">—</span>
 <div class="iona-fill-bar-track mt-3"><div class="iona-fill-bar-fill" id="biogaz-out-co2-bar"></div></div>
 </div>
 <button type="button" id="biogaz-cta" class="col-span-2 mt-1 bg-[var(--brand-orange)] text-white font-label-caps text-label-caps rounded-full py-4 hover:opacity-90 transition-opacity duration-300" data-i18n="home.calc.cta">Bu Hesaplama ile Teklif İste</button>

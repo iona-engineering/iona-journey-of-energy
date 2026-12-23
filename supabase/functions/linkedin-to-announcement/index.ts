@@ -13,8 +13,7 @@
 // The API key lives only in Supabase's secret store and Google's servers;
 // it is never sent to or readable from the browser bundle. The admin
 // client calls this function via supabase.functions.invoke(...),
-// authenticated with the project's anon key (same as every other
-// supabase-js call already used across the admin panel).
+// authenticated with the signed-in admin's own session token.
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -37,12 +36,33 @@ function jsonResponse(data: unknown, status: number) {
   });
 }
 
+/* verify_jwt tek başına koruma değildir: herkese açık anon anahtarı da geçerli
+   bir JWT'dir. Bu yüzden çağıranın panel yetkisi (public.site_admins) çağıranın
+   KENDİ token'ıyla sorulur. */
+async function callerIsAdmin(req: Request): Promise<boolean> {
+  const authorization = req.headers.get("Authorization");
+  if (!authorization) return false;
+  const res = await fetch(`${Deno.env.get("SUPABASE_URL")}/rest/v1/rpc/is_site_admin`, {
+    method: "POST",
+    headers: {
+      Authorization: authorization,
+      apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+      "Content-Type": "application/json",
+    },
+    body: "{}",
+  });
+  return res.ok && (await res.json()) === true;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: CORS_HEADERS });
   }
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (!(await callerIsAdmin(req))) {
+    return jsonResponse({ error: "Bu işlem için panel yetkisi gerekiyor." }, 403);
   }
 
   let body: { rawText?: unknown; targetLanguage?: unknown };

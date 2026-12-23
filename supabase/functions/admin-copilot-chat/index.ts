@@ -4,11 +4,8 @@
 // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are auto-injected into every
 // Supabase edge function by the platform — no extra secret needed for the
 // list_recent_leads tool to read contact_submissions with elevated access
-// (the admin panel's own login is a separate, simpler client-side gate —
-// see src/components/Admin/auth.js — so this function, like every other
-// admin edge function in this project, is reachable by anyone holding the
-// public anon key; that's a pre-existing property of this project's admin
-// auth model, not something new introduced here).
+// (service role bypasses RLS, so callerIsAdmin() below must run first:
+// only a signed-in member of public.site_admins may reach the tools).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const CORS_HEADERS = {
@@ -155,12 +152,33 @@ async function listRecentLeads(supabaseUrl: string, serviceRoleKey: string, limi
   return { leads: data };
 }
 
+/* verify_jwt tek başına koruma değildir: herkese açık anon anahtarı da geçerli
+   bir JWT'dir. Bu yüzden çağıranın panel yetkisi (public.site_admins) çağıranın
+   KENDİ token'ıyla sorulur. */
+async function callerIsAdmin(req: Request): Promise<boolean> {
+  const authorization = req.headers.get("Authorization");
+  if (!authorization) return false;
+  const res = await fetch(`${Deno.env.get("SUPABASE_URL")}/rest/v1/rpc/is_site_admin`, {
+    method: "POST",
+    headers: {
+      Authorization: authorization,
+      apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+      "Content-Type": "application/json",
+    },
+    body: "{}",
+  });
+  return res.ok && (await res.json()) === true;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: CORS_HEADERS });
   }
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (!(await callerIsAdmin(req))) {
+    return jsonResponse({ error: "Bu işlem için panel yetkisi gerekiyor." }, 403);
   }
 
   let body: { messages?: unknown };

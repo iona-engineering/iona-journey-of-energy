@@ -8,8 +8,9 @@ export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const ALLOWED_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
 const MAX_BASE64_FALLBACK_BYTES = 1.5 * 1024 * 1024;
 
-/* Tries Supabase Storage bucket "site_assets" first (see supabase/schema.sql
-   for the bucket + public policies); falls back to a base64 data URL — kept
+/* Uploads to the Supabase Storage bucket "site_assets" (admin-only writes, see
+   supabase/schema.sql). Only when Supabase isn't configured at all (local dev)
+   does it use a base64 data URL — kept
    small on purpose, since base64 goes straight into the site_content jsonb
    row rather than object storage. Non-SVG files are resized to a max of
    1920px and re-encoded as WebP (see imageCompression.js) before either path,
@@ -37,7 +38,12 @@ export async function uploadImage(file, { pageId, key }) {
       if (data?.publicUrl) return { ok: true, url: data.publicUrl, mode: 'supabase' };
       throw new Error('publicUrl alınamadı');
     } catch (e) {
-      console.warn('[IONA Admin] Supabase Storage yükleme başarısız, base64 yedeğine geçiliyor:', e.message);
+      /* Eskiden burada base64 yedeğine düşülüyordu. Sonuç: site_content satırına
+         gömülen 540 KB'lık bir duyuru görseli aylarca HER sayfada her
+         ziyaretçiye indi (2026-12-23'te bulundu). Depo ayarlıyken yükleme
+         başarısızsa bu bir hatadır, sessizce veritabanına yazılmaz. */
+      console.warn('[IONA Admin] Supabase Storage yükleme başarısız:', e.message);
+      return { ok: false, error: 'Görsel yüklenemedi. Oturumunuzu kontrol edip tekrar deneyin.' };
     }
   }
 

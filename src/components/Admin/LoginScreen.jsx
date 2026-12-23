@@ -1,20 +1,20 @@
 import { useState } from 'react';
-import { checkCredentials, setAuthed } from './auth.js';
+import { signIn } from './auth.js';
 
 export default function LoginScreen({ onSuccess }) {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (checkCredentials(username, password)) {
-      setAuthed();
-      setError('');
-      onSuccess();
-    } else {
-      setError('Kullanıcı adı veya şifre hatalı.');
-    }
+    setBusy(true);
+    setError('');
+    const result = await signIn(email.trim(), password);
+    setBusy(false);
+    if (result.ok) onSuccess();
+    else setError(result.error);
   }
 
   return (
@@ -33,17 +33,17 @@ export default function LoginScreen({ onSuccess }) {
           className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-8 shadow-[0_25px_60px_-25px_rgba(20,24,20,0.35)] flex flex-col gap-5"
         >
           <div className="flex flex-col gap-2">
-            <label htmlFor="admin-username" className="text-[12px] font-bold tracking-[0.06em] text-[var(--text-muted)] uppercase">
-              Kullanıcı adı
+            <label htmlFor="admin-email" className="text-[12px] font-bold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+              E-posta
             </label>
             <input
-              id="admin-username"
-              type="text"
+              id="admin-email"
+              type="email"
               autoComplete="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-[var(--surface-2)] border border-[var(--border)] rounded-lg px-4 py-2.5 text-[14px] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--brand)] transition-colors duration-300"
-              placeholder="kullanici.adi"
+              placeholder="ad@sirket.com"
               required
             />
           </div>
@@ -64,19 +64,17 @@ export default function LoginScreen({ onSuccess }) {
             />
           </div>
 
-          {error && <p className="text-[13px] text-red-500">{error}</p>}
+          {error && <p role="alert" className="text-[13px] text-red-500">{error}</p>}
 
           <button
             type="submit"
-            className="w-full font-label-caps text-[13px] font-bold tracking-[0.08em] bg-[var(--brand-orange)] text-white py-3 rounded-full hover:brightness-110 transition-all duration-300"
+            disabled={busy}
+            className="w-full disabled:opacity-60 font-label-caps text-[13px] font-bold tracking-[0.08em] bg-[var(--brand-orange)] text-white py-3 rounded-full hover:brightness-110 transition-all duration-300"
           >
-            Giriş Yap
+            {busy ? 'Giriş yapılıyor…' : 'Giriş Yap'}
           </button>
         </form>
 
-        <p className="text-center text-[12px] text-[var(--text-muted)] mt-6">
-          Geçici giriş — veritabanı bağlanınca değişecek.
-        </p>
       </div>
     </div>
   );

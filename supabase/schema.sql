@@ -1,4 +1,26 @@
 -- Run this in the Supabase SQL editor (Project → SQL Editor → New query).
+
+-- === ERİŞİM KURALLARI (2026-12-23) ===
+-- Panel yetkisi HESAPTAN değil bu tablodan gelir: Supabase'de hesabı olan biri,
+-- user_id'si burada yoksa hiçbir şeyi değiştiremez ve başvuruları okuyamaz.
+-- E-posta yerine user_id tutulur, çünkü kayıt açıksa e-posta taklit edilebilir.
+-- Yönetici eklemek: Dashboard > Authentication > Users > Add user, sonra
+--   insert into public.site_admins (user_id, note)
+--   select id, 'ad soyad' from auth.users where email = '...';
+create table if not exists public.site_admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  note text,
+  created_at timestamptz not null default now()
+);
+alter table public.site_admins enable row level security;
+revoke all on public.site_admins from anon, authenticated;
+
+create or replace function public.is_site_admin()
+returns boolean language sql stable security definer set search_path = ''
+as $$ select exists (select 1 from public.site_admins where user_id = (select auth.uid())) $$;
+revoke all on function public.is_site_admin() from public, anon;
+grant execute on function public.is_site_admin() to authenticated;
+
 -- One row = one page's full content override, keyed by page id (e.g. "home").
 -- `content` is a JSON object shaped { [lang]: { [i18nKey]: value } }, e.g.
 -- { "tr": { "home.hero.slide1_title": "..." }, "en": { ... } }.
@@ -11,32 +33,9 @@ create table if not exists site_content (
 
 alter table site_content enable row level security;
 
--- Public read: every visitor's browser loads overrides anonymously
--- via the site's own i18n pipeline (src/i18n.js).
-create policy "public read" on site_content
-  for select using (true);
-
--- Public write: the /admin editor has NO real user auth yet (see
--- src/components/Admin/auth.js — a hardcoded, client-side-only
--- password gate). The anon key ships inside the public JS bundle, so
--- this policy means ANYONE who finds the anon key can write rows
--- directly via the Supabase REST API, bypassing the admin login
--- entirely. Fine for this prototype phase, NOT fine to leave open
--- once this is a real production site — swap this for Supabase Auth
--- (`auth.uid() is not null` or a role check) before then.
-create policy "public write" on site_content
-  for insert with check (true);
-
-create policy "public update" on site_content
-  for update using (true) with check (true);
-
 -- Storage bucket for admin-uploaded images (Phase 32: image manager).
 -- Public bucket: uploaded photos need to be viewable by every visitor
--- via a plain public URL, same trust model as site_content above (the
--- admin editor has no real auth yet — see src/components/Admin/auth.js).
--- Anyone with the anon key can upload arbitrary files to this bucket;
--- fine for this prototype phase, revisit alongside the site_content
--- RLS note above before this becomes a real production site.
+-- via a plain public URL. Writes/listing are admin-only (bottom of file).
 -- Phase 58: this bucket + its policies were declared here but had never
 -- actually been applied to the live project (confirmed via
 -- `select * from storage.buckets` returning zero rows) — every upload
@@ -52,22 +51,11 @@ on conflict (id) do update set
   file_size_limit = 10485760,
   allowed_mime_types = array['image/png','image/jpeg','image/webp','image/svg+xml'];
 
-create policy "public read site_assets" on storage.objects
-  for select using (bucket_id = 'site_assets');
-
-create policy "public upload site_assets" on storage.objects
-  for insert with check (bucket_id = 'site_assets');
-
-create policy "public delete site_assets" on storage.objects
-  for delete using (bucket_id = 'site_assets');
-
 -- Phase 33: contact form submissions (iletisim.html "Teklif Al" form).
 -- The form still opens a mailto: as its primary path (no backend to
 -- actually deliver mail), but now also best-effort inserts a copy here
 -- so the admin Inbox drawer has something to show even if the visitor's
--- mail client never sends. Same open-policy trust model as site_content
--- above — public insert so anonymous visitors can submit, public
--- select/update/delete so the no-auth-yet admin panel can manage them.
+-- mail client never sends. Visitors may only insert; admins manage.
 create table if not exists contact_submissions (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -79,18 +67,6 @@ create table if not exists contact_submissions (
 );
 
 alter table contact_submissions enable row level security;
-
-create policy "public insert contact_submissions" on contact_submissions
-  for insert with check (true);
-
-create policy "public read contact_submissions" on contact_submissions
-  for select using (true);
-
-create policy "public update contact_submissions" on contact_submissions
-  for update using (true) with check (true);
-
-create policy "public delete contact_submissions" on contact_submissions
-  for delete using (true);
 
 -- Phase 33: revision history. One row per save — a full snapshot of
 -- that page's site_content.content at save time, so "Geri Al" is a
@@ -105,12 +81,6 @@ create table if not exists site_content_revisions (
 
 alter table site_content_revisions enable row level security;
 
-create policy "public insert site_content_revisions" on site_content_revisions
-  for insert with check (true);
-
-create policy "public read site_content_revisions" on site_content_revisions
-  for select using (true);
-
 -- Phase 34: lightweight page-view analytics. One row per page load,
 -- fired best-effort from src/i18n.js's initI18n() (every page). No
 -- visitor identity captured, just path + timestamp — good enough for
@@ -123,12 +93,6 @@ create table if not exists page_views (
 
 alter table page_views enable row level security;
 
-create policy "public insert page_views" on page_views
-  for insert with check (true);
-
-create policy "public read page_views" on page_views
-  for select using (true);
-
 -- Phase 36: the "Teklif Alın" quote-request modal writes into the same
 -- contact_submissions table as the iletisim.html contact form (Phase
 -- 33), distinguished by page_source, so the admin Inbox can badge them
@@ -138,13 +102,9 @@ alter table contact_submissions add column if not exists phone text;
 alter table contact_submissions add column if not exists page_source text not null default 'iletisim';
 
 -- Phase 37: star/note metadata on revision snapshots, editable from the
--- admin "Geçmiş" modal. Needed an update policy on this table for the
--- first time — it previously only had insert + select.
+-- admin "Geçmiş" modal.
 alter table site_content_revisions add column if not exists is_starred boolean not null default false;
 alter table site_content_revisions add column if not exists note text;
-
-create policy "public update site_content_revisions" on site_content_revisions
-  for update using (true) with check (true);
 
 -- Phase 61: full modular page builder (section reorder/visibility/title,
 -- typography & theme customizer, per-image framing). No new table or
@@ -173,3 +133,7 @@ create policy "public update site_content_revisions" on site_content_revisions
 -- src/i18n.js. Replaces the old click-to-contentEditable-in-place flow;
 -- the text content itself still goes through the existing per-lang
 -- content.<lang>[i18nKey] bucket (Phase 1), unchanged.
+
+-- === POLİTİKALAR: supabase/migrations/20261223_admin_only_access.sql ===
+-- Bu dosyadan sonra o dosyayı çalıştırın. Politikalar yalnız orada tanımlı;
+-- buraya "using (true)" yazma politikası EKLEMEYİN (anon anahtar herkese açık).

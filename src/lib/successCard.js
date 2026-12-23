@@ -16,15 +16,15 @@
  * bir form" gibi değil, kendi başına bir onay ekranı gibi okunur.
  */
 
-/* Renkler ve ölçüler teklif modalının mevcut görünümünden geliyor; DESIGN.md'de
-   tanımlı değiller (bkz. TODO.md — modalın kendi paleti). Burada tek nüsha
-   olarak durmaları, iki dosyaya dağılmış olmalarından iyi: sistemleştirme
-   kararı verildiğinde değiştirilecek tek yer burası. */
-const SURFACE = '#fffdf7';
-const INK = '#193322';
-const INK_MUTED = '#52634f';
-const ACCENT = '#3fae66';
-const ACTION = '#198837';
+import { t } from './dictText.js';
+
+/* Sitenin tema değişkenleri (src/styles/base.css): açık/koyu tema ve panelden
+   yapılan renk değişikliği bu karta da işler. Teklif modalı aynı değişkenleri
+   kullanır — buraya sabit renk yazmayın. */
+const SURFACE = 'var(--surface)';
+const INK = 'var(--text)';
+const INK_MUTED = 'var(--text-muted)';
+const ACTION = 'var(--brand)';
 
 /**
  * @param {HTMLElement} overlay  tam ekran kaplama; içeriği tamamen değiştirilir
@@ -41,16 +41,16 @@ export function renderSuccessCard(overlay, { title, body, meta, primaryLabel, on
   overlay.style.padding = '24px';
   overlay.innerHTML = `
     <div style="position:relative;max-width:540px;width:100%;text-align:center;background:${SURFACE};border-radius:28px;padding:40px 28px;">
-      <button type="button" data-success-close aria-label="Kapat" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(25,51,34,0.06);border:1px solid rgba(25,51,34,0.14);color:${INK};font-size:16px;line-height:1;cursor:pointer;">×</button>
-      <div style="width:88px;height:88px;border-radius:50%;background:rgba(63,174,102,0.15);border:1px solid rgba(63,174,102,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;animation:iona-success-pop 450ms ease;">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 12.5L9.5 18L20 6" stroke="${ACCENT}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30" style="animation:iona-success-draw 550ms ease 200ms forwards;"/>
+      <button type="button" data-success-close aria-label="${t('form.close', 'Kapat')}" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:transparent;border:1px solid var(--border-green);color:${INK};font-size:16px;line-height:1;cursor:pointer;">×</button>
+      <div style="width:88px;height:88px;border-radius:50%;background:color-mix(in srgb, var(--brand) 12%, transparent);border:1px solid var(--border-green);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;animation:iona-success-pop 450ms ease;">
+        <svg style="color:var(--brand)" width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 12.5L9.5 18L20 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30" style="animation:iona-success-draw 550ms ease 200ms forwards;"/>
         </svg>
       </div>
-      <h3 style="color:${INK};font-weight:800;font-size:28px;line-height:1.25;margin:0 0 16px;">${title}</h3>
-      <p style="color:${INK_MUTED};font-size:15px;line-height:1.65;margin:0 0 ${meta ? '24px' : '32px'};">${body}</p>
+      <h3 style="color:${INK};font-weight:600;font-size:32px;line-height:1.25;margin:0 0 16px;">${title}</h3>
+      <p style="color:${INK_MUTED};font-size:16px;line-height:1.6;margin:0 0 ${meta ? '24px' : '32px'};">${body}</p>
       ${meta ? `<p style="color:${INK_MUTED};font-size:12px;letter-spacing:0.04em;margin:0 0 32px;">${meta}</p>` : ''}
-      <button type="button" data-success-primary style="background:${ACTION};color:#fff;font-weight:700;font-size:14px;padding:14px 32px;border-radius:999px;border:0;cursor:pointer;">${primaryLabel}</button>
+      <button type="button" data-success-primary style="background:${ACTION};color:#fff;font-weight:600;font-size:14px;padding:14px 32px;border-radius:999px;border:0;cursor:pointer;">${primaryLabel}</button>
     </div>
     <style>
       @keyframes iona-success-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }

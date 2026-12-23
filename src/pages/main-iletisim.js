@@ -3,6 +3,7 @@ import { initI18n, initLangSwitcher } from '../i18n.js';
 import { initQuoteModal } from '../lib/quoteModal.js';
 import { getSupabaseLite as getSupabase } from '../lib/supabaseLite.js';
 import { renderSuccessCard } from '../lib/successCard.js';
+import { t } from '../lib/dictText.js';
 
 await initI18n();
 initSmoothScroll();
@@ -27,6 +28,18 @@ initCardSpotlight();
    what resets the form — not the insert succeeding — so a visitor who
    wants to screenshot their submitted values before closing still can. */
 const form = document.getElementById('contact-mail-form');
+
+/* Gönderim başarısızsa ziyaretçi bunu görmeli: önceden hata yalnız konsola
+   yazılıyordu ve mesaj sessizce kayboluyordu. */
+let formError = null;
+function showFormError() {
+  formError ??= Object.assign(document.createElement('p'), { className: 'text-[14px]' });
+  formError.style.color = '#b3261e';
+  formError.setAttribute('role', 'alert');
+  formError.textContent = t('form.error', 'Bir hata oluştu, lütfen tekrar deneyin.');
+  form.append(formError);
+}
+
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
   e.stopPropagation();
@@ -41,14 +54,14 @@ form?.addEventListener('submit', async (e) => {
   const phone = (data.get('phone') || '').toString().trim();
   const message = (data.get('message') || '').toString().trim();
   const payload = { name, email, phone, message, page_source: 'iletisim', is_read: false };
-  console.log('Submitting contact form:', payload);
 
   const supabase = getSupabase();
-  if (!supabase) return;
+  if (!supabase) return showFormError();
 
   if (submitBtn) submitBtn.disabled = true;
-  if (submitLabel) submitLabel.textContent = 'Gönderiliyor...';
+  if (submitLabel) submitLabel.textContent = t('form.sending', 'Gönderiliyor…');
 
+  formError?.remove();
   const { error } = await supabase.from('contact_submissions').insert([payload]);
 
   if (submitBtn) submitBtn.disabled = false;
@@ -56,6 +69,7 @@ form?.addEventListener('submit', async (e) => {
 
   if (error) {
     console.error('Submission failed:', error);
+    showFormError();
     return;
   }
 
@@ -81,9 +95,9 @@ function showConfirmationOverlay(form) {
   document.addEventListener('keydown', onKeydown);
 
   renderSuccessCard(overlay, {
-    title: 'Mesajınız Başarıyla İletildi!',
-    body: 'Uzman mühendislik ekibimiz bilgilerinizi inceleyip en kısa sürede sizinle iletişime geçecektir.',
-    primaryLabel: 'Tamam / Kapat',
+    title: t('contact.form.success_title', 'Mesajınız Başarıyla İletildi!'),
+    body: t('form.success_body', 'Uzman mühendislik ekibimiz bilgilerinizi inceleyip en kısa sürede sizinle iletişime geçecektir.'),
+    primaryLabel: t('form.close', 'Kapat'),
     onClose: close
   });
 }

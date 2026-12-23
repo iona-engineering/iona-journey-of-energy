@@ -1,21 +1,20 @@
 import { computeYield, WASTE_PROFILES, normalizeTons } from './biogasMath.js';
 import { openQuoteModal } from './quoteModal.js';
+import { t, activeLang } from './dictText.js';
 
-function formatPower(kw) {
-  if (kw >= 1000) return `${(kw / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} MWe`;
-  return `${kw.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} kWe`;
-}
-
-function formatThermal(kw) {
-  return `${kw.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} kWth`;
-}
-
-function formatMWh(mwh) {
-  return `${mwh.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} MWh/yıl`;
-}
-
-function formatTon(ton) {
-  return `${ton.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} Ton/yıl`;
+/* Birimler ve sayı biçimi sayfanın dilinden gelir (home.calc.unit_*).
+   `turkish` ise sözlüğe bakılmaz: ekibe giden Türkçe özet için. */
+function formatResult(result, turkish = false) {
+  const lang = turkish ? 'tr' : activeLang();
+  const unit = (key, fallback) => (turkish ? fallback : t(`home.calc.${key}`, fallback));
+  const num = (value, digits = 0) => value.toLocaleString(lang, { maximumFractionDigits: digits });
+  const kwe = result.installedElectricalKWe;
+  return {
+    power: kwe >= 1000 ? `${num(kwe / 1000, 2)} ${unit('unit_mwe', 'MWe')}` : `${num(kwe)} ${unit('unit_kwe', 'kWe')}`,
+    thermal: `${num(result.installedThermalKWth)} ${unit('unit_kwth', 'kWth')}`,
+    electricity: `${num(result.annualElectricityMWh)} ${unit('unit_mwh_year', 'MWh/yıl')}`,
+    co2: `${num(result.annualCO2AvoidedTon)} ${unit('unit_ton_year', 'Ton/yıl')}`
+  };
 }
 
 const TON_MIN = 10;
@@ -51,12 +50,13 @@ export function initBiogasCalculator() {
   function recalculate() {
     const profile = WASTE_PROFILES[wasteKey];
     const result = computeYield(tonsPerDay, profile);
-    outPower.textContent = formatPower(result.installedElectricalKWe);
-    outThermal.textContent = formatThermal(result.installedThermalKWth);
-    outElectricity.textContent = formatMWh(result.annualElectricityMWh);
-    outCo2.textContent = formatTon(result.annualCO2AvoidedTon);
+    const text = formatResult(result);
+    outPower.textContent = text.power;
+    outThermal.textContent = text.thermal;
+    outElectricity.textContent = text.electricity;
+    outCo2.textContent = text.co2;
 
-    slider.setAttribute('aria-valuetext', `${tonsPerDay} ton/gün`);
+    slider.setAttribute('aria-valuetext', `${tonsPerDay} ${t('home.calc.amount_unit', 'Ton/Gün')}`);
     const pct = fillPercent(tonsPerDay);
     slider.style.setProperty('--iona-slider-fill', `${pct}%`);
     if (powerRing) {
@@ -105,11 +105,22 @@ export function initBiogasCalculator() {
   ctaButton.addEventListener('click', () => {
     const profile = WASTE_PROFILES[wasteKey];
     const result = computeYield(tonsPerDay, profile);
+    const local = formatResult(result);
+    const team = formatResult(result, true);
+    const waste = pillsContainer.querySelector('[aria-pressed="true"]')?.textContent.trim() || profile.label;
     openQuoteModal({
-      project: `Biyogaz Tesisi — ${profile.label}, ${tonsPerDay} Ton/Gün (yaklaşık ${formatPower(result.installedElectricalKWe)})`,
-      notes: `Hesaplayıcıdan gelen yaklaşık tahmin: ${formatPower(result.installedElectricalKWe)} kurulu güç, ${formatMWh(result.annualElectricityMWh)} yıllık elektrik üretimi, ${formatThermal(result.installedThermalKWth)} termal geri kazanım, ${formatTon(result.annualCO2AvoidedTon)} CO2 azaltımı.`,
+      project: `${waste}, ${tonsPerDay} ${t('home.calc.amount_unit', 'Ton/Gün')} (≈ ${local.power})`,
+      notes: [
+        `${t('home.calc.out_power', 'Tahmini Kurulu Güç')}: ${local.power}`,
+        `${t('home.calc.out_electricity', 'Yıllık Elektrik Üretimi')}: ${local.electricity}`,
+        `${t('home.calc.out_thermal', 'Geri Kazanılan Termal Isı')}: ${local.thermal}`,
+        `${t('home.calc.out_co2', 'Yıllık CO₂ Azaltımı')}: ${local.co2}`
+      ].join('\n'),
+      teamNote: `${profile.label}, ${tonsPerDay} Ton/Gün — ${team.power}, ${team.electricity}, ${team.thermal} termal, ${team.co2} CO₂ azaltımı`
     });
   });
 
+  // Admin önizlemesi dili sayfayı yenilemeden değiştirir.
+  document.addEventListener('i18nchange', recalculate);
   recalculate();
 }
