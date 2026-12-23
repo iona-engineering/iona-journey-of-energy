@@ -18,7 +18,7 @@ hreflang canlıda çalışıyor.
       indeksini kullanıyor, atlanmamalı.
 - [x] (2026-11-28 yapıldı) **Google Business Profile** — Türkiye'de harita sonuçlarına girmenin tek
       yolu. Adres, telefon, kategori (mühendislik / yenilenebilir enerji).
-- [ ] **Cloudflare: www → apex 301** — Rules → Redirect Rules → Create rule.
+- [x] (2026-12-23 yapıldı, kural adı `www to root`) **Cloudflare: www → apex 301** — Rules → Redirect Rules → Create rule.
       Eşleşme: Hostname equals `www.ionaengineering.com`. Hedef: Dynamic,
       `concat("https://ionaengineering.com", http.request.uri.path)`, durum
       **301**, query string Preserve. Şu an www da apex de aynı içeriği doğrudan
