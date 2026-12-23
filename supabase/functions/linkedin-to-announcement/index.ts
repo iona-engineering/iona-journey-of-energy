@@ -1,6 +1,6 @@
 // Deno edge function — deploy with:
 //   supabase functions deploy linkedin-to-announcement
-//   supabase secrets set GEMINI_API_KEY=AIza...
+// Needs the GEMINI_API_KEY secret in Supabase.
 //
 // Uses Google Gemini instead of Claude (switched to stay on Gemini's free
 // tier for this low-volume admin-only task). Calls the Gemini REST API
