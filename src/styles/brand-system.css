@@ -622,3 +622,7 @@
  .iona-brand #hero .hero-model-column,
  .iona-brand #hero.is-inspecting .hero-model-column { grid-column:1 / -1; grid-row:1; margin:0 calc(-1 * var(--editorial-gutter)); }
 }
+/* Uzun birleşik kelimeler (Almanca, Rusça) telefonda ekrandan taşmasın. */
+@media (max-width:640px) {
+  .iona-brand :is(h1,h2,h3) { hyphens:auto; -webkit-hyphens:auto; hyphenate-limit-chars:13 5 5; overflow-wrap:break-word; }
+}
