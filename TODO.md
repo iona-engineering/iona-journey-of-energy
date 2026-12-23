@@ -52,11 +52,12 @@ hreflang canlıda çalışıyor.
 - [x] **Yönetici hesabı eklendi** (2026-12-23); eski `admin@iona.tr` silindi — hesabı olan ama `site_admins`'te olmayan kimse
       panele giremez. Dashboard > Authentication > Users > Add user, sonra
       `site_admins`'e satır.
-- [ ] **Supabase Auth: herkese açık kayıt** kapatılmalı (Sign In / Providers >
+- [x] (2026-12-23 yapıldı) **Supabase Auth: herkese açık kayıt** kapatılmalı (Sign In / Providers >
       "Allow new users to sign up"). Açık kalsa da yetki vermez, gereksiz yüzey.
-- [ ] **Hakkımızda'daki iki büyük fotoğraf** (1,5 MB + 2,5 MB ham JPEG, depoda
-      `library/1787669125887-img-6009.jpeg` ve `library/1787669125901-img-6556.jpeg`)
-      panelden yeniden yüklenmeli; panel yüklerken küçültüyor.
+- [ ] **Hakkımızda'nın üst fotoğrafı** (1,5 MB ham JPEG, depoda
+      `library/1787669125887-img-6009.jpeg`) panelden, bilgisayardan yeniden
+      yüklenmeli; panel yüklerken küçültüyor. (`img-6556.jpeg` kaydı bu sayfada
+      artık kullanılmıyor, ziyaretçiye inmiyor.)
 - [x] `/hizmetler/` altındaki 10 hizmet sayfası 2026-12-23'te de/es/fr/ru/hi
       dillerine çevrildi (sitemap 63 → 113 adres). Ana dili o dil olan birinin
       gözden geçirmesi iyi olur.
