@@ -266,8 +266,10 @@ export function initMobileNav() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') close();
   });
-  window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
-    if (e.matches) close();
+  /* Geçiş genişliği dile göre CSS'te (brand-system.css "Üst menü"): düğme
+     gizlendiyse geniş menüye geçilmiştir, açık panel kapanır. */
+  window.addEventListener('resize', () => {
+    if (panel.classList.contains('is-open') && !toggle.getClientRects().length) close();
   });
 }
 

@@ -626,3 +626,16 @@
 @media (max-width:640px) {
   .iona-brand :is(h1,h2,h3) { hyphens:auto; -webkit-hyphens:auto; hyphenate-limit-chars:13 5 5; overflow-wrap:break-word; }
 }
+/* Üst menü: 7 bağlantı + düğme dar ekrana sığmıyor, yazılar logonun ve
+   "Teklif Alın"ın üstüne biniyordu. Sığmadığı genişlikte telefondaki MENU
+   düğmesi çıkar. Almanca, İspanyolca, Fransızca ve Rusçada
+   kelimeler uzun olduğundan sınır daha geniş. */
+.iona-brand .desktop-nav-link { white-space:nowrap; }
+@media (max-width:1249px) {
+  .iona-brand #mobile-nav > .hidden { display:none; }
+  .iona-brand #mobile-nav #mobile-nav-toggle { display:flex; }
+}
+@media (max-width:1379px) {
+  .iona-brand:is(:lang(de),:lang(es),:lang(fr),:lang(ru)) #mobile-nav > .hidden { display:none; }
+  .iona-brand:is(:lang(de),:lang(es),:lang(fr),:lang(ru)) #mobile-nav #mobile-nav-toggle { display:flex; }
+}
