@@ -642,6 +642,20 @@ html {
     line-height: 1.07;
 }
 
+/* hakkimizda.html açılışı: aynı sorun, aynı çözüm. Sabit 120px'te
+   "Mühendislik," fotoğrafın üstüne biniyordu (Rusçada 680px'e kadar).
+   Telefonda sütun tam genişlik, başlık kendi mobil boyutunda kalır. */
+#about-hero-copy {
+    container-type: inline-size;
+}
+
+@media (min-width: 768px) {
+    #about-hero-copy > h1[class*="display-hero"] {
+        font-size: clamp(2rem, 12cqi, 4.5rem);
+        line-height: 1.07;
+    }
+}
+
 /* Çözümlerimiz's 8-card grid: no `size` here (natural content height,
    not a fixed box) — layout+paint+style containment only, so a card's own hover
    transform/spotlight repaint can't force the browser to re-check
