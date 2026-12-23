@@ -15,7 +15,7 @@ import { pageIdForPath, SHARED_ROW_ID } from './lib/pages.js';
 import { applyThemeVars } from './lib/themeVars.js';
 import { reorderSections } from './lib/sectionLayout.js';
 import { pickFrameTarget } from './lib/imageFrameTarget.js';
-import { langFromPath, samePageInLang } from './lib/langPath.js';
+import { langFromPath, samePageInLang, localizePath } from './lib/langPath.js';
 import { setImgSrc } from './lib/imgSrc.js';
 
 export const LANGS = [
@@ -406,7 +406,11 @@ async function setLang(lang) {
   if (!LANGS.some((l) => l.code === lang)) return;
   try { localStorage.setItem('iona-lang', lang); } catch (e) { /* private mode etc. */ }
   if (lang === currentLang()) return;
-  location.href = samePageInLang(lang, location);
+  /* Sayfanın o dilde kopyası yoksa (ör. yalnız Türkçe olan Duyurular) 404 yerine
+     o dilin ana sayfasına gidilir. Hangi dillerin var olduğunu build'in yazdığı
+     hreflang satırları söyler; Türkçe her sayfada vardır. */
+  const published = lang === 'tr' || document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
+  location.href = published ? samePageInLang(lang, location) : localizePath('/', lang);
 }
 
 /* Gezinmeden, sayfayı yerinde çeviren eski davranış. Genel ziyaretçi akışında
@@ -427,35 +431,57 @@ export async function applyLangInPlace(lang) {
   document.dispatchEvent(new CustomEvent('i18nchange', { detail: { lang, dict } }));
 }
 
-/* Wires the nav's language dropdown (button + panel of data-lang
-   buttons — see the nav markup in every page). */
+/* Dil seçimi iki yerde: MENU panelinin içinde (#lang-*) ve 768px'ten itibaren
+   üst çubukta (#nav-lang-*). Üst çubuktakinin listesi buradan, paneldekinden
+   kopyalanır ki dil listesi HTML'de tek yerde dursun. */
 export function initLangSwitcher() {
-  const toggle = document.getElementById('lang-toggle');
-  const panel = document.getElementById('lang-panel');
-  const currentLabel = document.getElementById('lang-current');
+  const source = document.getElementById('lang-panel');
+  const navPanel = document.getElementById('nav-lang-panel');
+  if (source && navPanel && !navPanel.children.length) {
+    navPanel.append(...[...source.children].map((el) => el.cloneNode(true)));
+  }
+  wireLangDropdown('lang');
+  wireLangDropdown('nav-lang');
+}
+
+function wireLangDropdown(prefix) {
+  const toggle = document.getElementById(`${prefix}-toggle`);
+  const panel = document.getElementById(`${prefix}-panel`);
+  const currentLabel = document.getElementById(`${prefix}-current`);
   if (!toggle || !panel) return;
 
-  const sync = () => { if (currentLabel) currentLabel.textContent = currentLang().toUpperCase(); };
+  const buttons = [...panel.querySelectorAll('[data-lang]')];
+  const sync = () => {
+    const active = window.__ionaLang || currentLang();
+    if (currentLabel) currentLabel.textContent = active.toUpperCase();
+    buttons.forEach((btn) => {
+      btn.lang = btn.dataset.lang;
+      if (btn.dataset.lang === active) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  };
   sync();
+  document.addEventListener('i18nchange', sync);
 
-  function open() { panel.classList.remove('hidden'); }
-  function close() { panel.classList.add('hidden'); }
+  const isOpen = () => !panel.classList.contains('hidden');
+  function setOpen(value) {
+    panel.classList.toggle('hidden', !value);
+    toggle.setAttribute('aria-expanded', String(value));
+  }
 
-  toggle.addEventListener('click', () => {
-    panel.classList.contains('hidden') ? open() : close();
-  });
-  panel.querySelectorAll('[data-lang]').forEach((btn) => {
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+  buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      setLang(btn.getAttribute('data-lang'));
-      sync();
-      close();
+      setLang(btn.dataset.lang);
+      setOpen(false);
     });
   });
   document.addEventListener('click', (e) => {
-    if (!panel.contains(e.target) && !toggle.contains(e.target)) close();
+    if (!panel.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    toggle.focus();
   });
 }
-

@@ -631,11 +631,22 @@
    düğmesi çıkar. Almanca, İspanyolca, Fransızca ve Rusçada
    kelimeler uzun olduğundan sınır daha geniş. */
 .iona-brand .desktop-nav-link { white-space:nowrap; }
+@media (max-width:1599px) { .iona-brand #mobile-nav > .hidden { gap:12px; } }
 @media (max-width:1249px) {
   .iona-brand #mobile-nav > .hidden { display:none; }
   .iona-brand #mobile-nav #mobile-nav-toggle { display:flex; }
 }
-@media (max-width:1379px) {
+@media (max-width:1439px) {
   .iona-brand:is(:lang(de),:lang(es),:lang(fr),:lang(ru)) #mobile-nav > .hidden { display:none; }
   .iona-brand:is(:lang(de),:lang(es),:lang(fr),:lang(ru)) #mobile-nav #mobile-nav-toggle { display:flex; }
 }
+/* Üst çubuktaki dil düğmesi. Telefonda gizli: orada dil MENU içinde. */
+.iona-brand .nav-lang { display:none; position:relative; flex-shrink:0; }
+@media (min-width:768px) { .iona-brand .nav-lang { display:block; } }
+.iona-brand .nav-lang-btn { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 8px; font-size:14px; font-weight:600; color:var(--ib-ink); border-radius:6px; }
+.iona-brand .nav-lang-btn .material-symbols-outlined { font-size:20px; width:20px; overflow:hidden; white-space:nowrap; }
+.iona-brand .nav-lang-btn:hover { color:var(--ib-green); }
+.iona-brand .nav-lang .mobile-nav-lang-panel { margin-top:6px; border-radius:8px; box-shadow:0 12px 32px -12px rgba(20,24,20,.25); }
+.iona-brand .mobile-nav-lang-panel button { min-height:40px; border-radius:4px; }
+.iona-brand .mobile-nav-lang-panel button[aria-current] { color:var(--ib-green); font-weight:600; }
+.iona-brand .mobile-nav-lang-panel.hidden { display:none; }
