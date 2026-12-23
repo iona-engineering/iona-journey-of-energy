@@ -54,7 +54,7 @@ hreflang canlıda çalışıyor.
       `site_admins`'e satır.
 - [x] (2026-12-23 yapıldı) **Supabase Auth: herkese açık kayıt** kapatılmalı (Sign In / Providers >
       "Allow new users to sign up"). Açık kalsa da yetki vermez, gereksiz yüzey.
-- [ ] **Hakkımızda'nın üst fotoğrafı** (1,5 MB ham JPEG, depoda
+- [x] (2026-12-23 yapıldı: `field/gas-dome-iona.webp`) **Hakkımızda'nın üst fotoğrafı** (1,5 MB ham JPEG, depoda
       `library/1787669125887-img-6009.jpeg`) panelden, bilgisayardan yeniden
       yüklenmeli; panel yüklerken küçültüyor. (`img-6556.jpeg` kaydı bu sayfada
       artık kullanılmıyor, ziyaretçiye inmiyor.)
