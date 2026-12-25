@@ -1,4 +1,5 @@
 import { initHeroViewport } from '../lib/heroViewport.js';
+import { initOpeningScene } from '../lib/openingScene.js';
 
 
 import { gsap } from 'gsap';
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 await initI18n();
 
 initSmoothScroll();
+initOpeningScene();
 initPageCurtain();
 initFooterCurve();
 initLangSwitcher();

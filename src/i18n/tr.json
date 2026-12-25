@@ -629,5 +629,16 @@
   "home.calc.unit_mwe": "MWe",
   "home.calc.unit_kwth": "kWth",
   "home.calc.unit_mwh_year": "MWh/yıl",
-  "home.calc.unit_ton_year": "Ton/yıl"
+  "home.calc.unit_ton_year": "Ton/yıl",
+  "home.scene.dusk_title": "Gün biter, üretim sürer.",
+  "home.scene.dusk_sub": "Biyogaz güneşe ve rüzgâra bağlı değildir. Doğru beslenen bir tesis gece gündüz enerji üretir.",
+  "home.scene.inside_title": "Çürütücünün içi",
+  "home.scene.pin_membrane": "Gaz membranı",
+  "home.scene.pin_mixer": "Karıştırıcı",
+  "home.scene.pin_heating": "Isıtma boruları",
+  "home.scene.note": "Dış görünüm temsilîdir.",
+  "home.scene.scroll": "Kaydırın",
+  "home.twin.kicker": "ETKİLEŞİMLİ MODEL",
+  "home.twin.title": "Tesisi yakından tanıyın.",
+  "home.twin.sub": "Modelde bir üniteyi seçin; görevini ve prosesteki yerini görün."
 }

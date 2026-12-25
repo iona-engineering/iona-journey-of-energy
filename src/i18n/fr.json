@@ -637,5 +637,16 @@
   "svc.teknik_danismanlik.faq.q2": "Que contient un rapport de faisabilité ?",
   "svc.teknik_danismanlik.faq.a2": "L’analyse du gisement, le bilan masse–énergie, la capacité et la technologie proposées, un principe d’implantation, les coûts d’investissement et d’exploitation ainsi qu’une estimation des recettes.",
   "svc.teknik_danismanlik.faq.q3": "Puis-je faire appel à vous uniquement pour du conseil ?",
-  "svc.teknik_danismanlik.faq.a3": "Oui. Nous intervenons aussi comme conseil technique indépendant sur des projets dont l’unité est construite par une autre entreprise."
+  "svc.teknik_danismanlik.faq.a3": "Oui. Nous intervenons aussi comme conseil technique indépendant sur des projets dont l’unité est construite par une autre entreprise.",
+  "home.scene.dusk_title": "Le jour s’achève. La production continue.",
+  "home.scene.dusk_sub": "Le biogaz ne dépend ni du soleil ni du vent. Une installation bien alimentée produit de l’énergie jour et nuit.",
+  "home.scene.inside_title": "À l’intérieur du digesteur",
+  "home.scene.pin_membrane": "Membrane à gaz",
+  "home.scene.pin_mixer": "Agitateur",
+  "home.scene.pin_heating": "Tubes de chauffage",
+  "home.scene.note": "Vue extérieure à titre d’illustration.",
+  "home.scene.scroll": "Faites défiler",
+  "home.twin.kicker": "MODÈLE INTERACTIF",
+  "home.twin.title": "Découvrez l’installation de près.",
+  "home.twin.sub": "Sélectionnez une unité du modèle pour voir son rôle et sa place dans le procédé."
 }

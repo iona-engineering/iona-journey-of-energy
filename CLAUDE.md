@@ -28,6 +28,13 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 - Text produced by JS (quote modal, form messages, calculator units) reads the dictionary through `t()` in `src/lib/dictText.js`; add the key to all 7 dictionaries. The build's completeness gate does **not** see these keys.
 - `.env` needs `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY`. If either is empty, `getSupabase()` returns `null` and the admin editor **silently** falls back to writing `localStorage` instead of the DB (see `src/lib/localContent.js`) — it still shows "Kaydedildi" (Saved). Don't trust that message alone; check `.env` first if edits don't show up cross-browser/cross-device.
 
+## Opening scene (2026-12-25)
+
+- `index.html` starts with `#scene` (scroll-driven day → night → inside the digester); the Digital Twin `#hero` comes after it. Motion: `src/lib/openingScene.js`; layout: `src/styles/opening-scene.css`; layers: `public/images/sahne/`.
+- The layers share one 16:9 frame and must stay pixel-aligned (day/night, with/without plant). Replace them as a set, never one alone. `tesis-*` and `curutucu-ici` are 2400 px on purpose (full-bleed), an exception to the 1800 px rule below.
+- The exterior plant is AI-generated, not an IONA project: keep the `home.scene.note` line visible as long as it is used. The interior is a real site photo, extended to 16:9.
+- `prefers-reduced-motion` (and no JS) shows two static frames; `.is-live` turns the scroll version on.
+
 ## 3D models
 
 - Only **one** page runs WebGL: `index.html`'s hero Digital Twin (`src/components/DigitalTwin/`). `teknoloji.html`'s 3-machine showcase was removed on 2026-09-19 (IONA delivers plants, not equipment) — its sources sit in `.backups/removed-services-3d/`. Don't reintroduce Three.js on other pages without a reason.

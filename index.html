@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="/src/styles/editorial.css">
 <link rel="stylesheet" href="/src/styles/brand-system.css">
 <link rel="stylesheet" href="/src/styles/kurumsal-kimlik.css">
+<link rel="stylesheet" href="/src/styles/opening-scene.css">
 </head>
 <body class="iona-brand editorial-home bg-[var(--bg)] text-[var(--text)] font-body-md antialiased selection:bg-[var(--brand)] selection:text-white">
 
@@ -128,12 +129,52 @@
 </div>
 </div>
 
+<!-- Sinematik açılış: katmanlar public/images/sahne, hareket src/lib/openingScene.js.
+     JS yoksa ya da hareket azaltılmışsa iki durağan kare olarak görünür. -->
+<section id="scene" aria-labelledby="scene-title">
+<div class="scene-stage">
+<div class="scene-world" aria-hidden="true">
+<img class="scene-layer scene-sky" src="/images/sahne/gok-gunduz-1800w.webp" srcset="/images/sahne/gok-gunduz-1000w.webp 1000w, /images/sahne/gok-gunduz-1800w.webp 1800w" sizes="max(100vw, 178vh)" alt="" decoding="async">
+<img class="scene-layer scene-sky scene-night" data-scene-src="/images/sahne/gok-gece-1800w.webp" data-scene-srcset="/images/sahne/gok-gece-1000w.webp 1000w, /images/sahne/gok-gece-1800w.webp 1800w" sizes="max(100vw, 178vh)" alt="" decoding="async">
+</div>
+<div class="scene-heading">
+<p class="scene-kicker" data-i18n="home.hero.meta_index">BİYOGAZ MÜHENDİSLİĞİ · ANKARA</p>
+<h1 id="scene-title" class="scene-title" data-i18n="home.hero.slide1_title">Biyogaz tesisleri için mühendislik.</h1>
+</div>
+<div class="scene-world" aria-hidden="true">
+<img class="scene-layer scene-plain" src="/images/sahne/ova-gunduz-1800w.webp" srcset="/images/sahne/ova-gunduz-1200w.webp 1200w, /images/sahne/ova-gunduz-1800w.webp 1800w" sizes="max(100vw, 178vh)" alt="" decoding="async">
+<img class="scene-layer scene-plain scene-night" data-scene-src="/images/sahne/ova-gece-1800w.webp" data-scene-srcset="/images/sahne/ova-gece-1200w.webp 1200w, /images/sahne/ova-gece-1800w.webp 1800w" sizes="max(100vw, 178vh)" alt="" decoding="async">
+<img class="scene-layer scene-plant" src="/images/sahne/tesis-gunduz-2400w.webp" srcset="/images/sahne/tesis-gunduz-1400w.webp 1400w, /images/sahne/tesis-gunduz-2400w.webp 2400w" sizes="max(100vw, 178vh)" alt="" decoding="async" fetchpriority="high">
+<img class="scene-layer scene-plant scene-night" data-scene-src="/images/sahne/tesis-gece-2400w.webp" data-scene-srcset="/images/sahne/tesis-gece-1400w.webp 1400w, /images/sahne/tesis-gece-2400w.webp 2400w" sizes="max(100vw, 178vh)" alt="" decoding="async">
+</div>
+<div class="scene-intro">
+<p class="scene-sub" data-i18n="home.hero.slide1_sub">Organik atığın enerjiye dönüşümü için çürütme, karıştırma, pompalama ve kojenerasyon sistemlerini birlikte tasarlıyoruz.</p>
+<a class="scene-cta" href="/iletisim.html#contact-form" data-i18n="home.hero.cta">Teklif Alın</a>
+</div>
+<p class="scene-note" data-i18n="home.scene.note">Dış görünüm temsilîdir.</p>
+<div class="scene-dusk">
+<h2 data-i18n="home.scene.dusk_title">Gün biter, üretim sürer.</h2>
+<p data-i18n="home.scene.dusk_sub">Biyogaz güneşe ve rüzgâra bağlı değildir. Doğru beslenen bir tesis gece gündüz enerji üretir.</p>
+</div>
+<div class="scene-inside">
+<img class="scene-layer scene-inside-photo" data-scene-src="/images/sahne/curutucu-ici-2400w.webp" data-scene-srcset="/images/sahne/curutucu-ici-1200w.webp 1200w, /images/sahne/curutucu-ici-2400w.webp 2400w" sizes="max(100vw, 178vh)" alt="" decoding="async">
+<h2 data-i18n="home.scene.inside_title">Çürütücünün içi</h2>
+<ul class="scene-pins">
+<li class="scene-pin pin-membrane" data-i18n="home.scene.pin_membrane">Gaz membranı</li>
+<li class="scene-pin pin-mixer" data-i18n="home.scene.pin_mixer">Karıştırıcı</li>
+<li class="scene-pin pin-heating" data-i18n="home.scene.pin_heating">Isıtma boruları</li>
+</ul>
+</div>
+<span class="scene-scroll" aria-hidden="true" data-i18n="home.scene.scroll">Kaydırın</span>
+</div>
+</section>
+
 <section id="hero" aria-labelledby="hero-title">
 <div class="hero-grid">
 <div class="hero-copy" id="hero-copy">
-<p class="hero-kicker" data-i18n="home.hero.meta_index">BİYOGAZ MÜHENDİSLİĞİ · ANKARA</p>
-<h1 id="hero-title" class="hero-editorial-title" data-i18n="home.hero.slide1_title">Biyogaz tesisleri için mühendislik.</h1>
-<p class="hero-editorial-sub" data-i18n="home.hero.slide1_sub">Organik atığın enerjiye dönüşümü için çürütme, karıştırma, pompalama ve kojenerasyon sistemlerini birlikte tasarlıyoruz.</p>
+<p class="hero-kicker" data-i18n="home.twin.kicker">ETKİLEŞİMLİ MODEL</p>
+<h2 id="hero-title" class="hero-editorial-title" data-i18n="home.twin.title">Tesisi yakından tanıyın.</h2>
+<p class="hero-editorial-sub" data-i18n="home.twin.sub">Modelde bir üniteyi seçin; görevini ve prosesteki yerini görün.</p>
 </div>
 <div class="hero-model-column">
 <div id="iona-digital-twin-root" aria-label="Etkileşimli biyogaz tesisi"></div>

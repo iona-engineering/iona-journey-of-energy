@@ -637,5 +637,16 @@
   "svc.teknik_danismanlik.faq.q2": "¿Qué incluye un informe de viabilidad?",
   "svc.teknik_danismanlik.faq.a2": "Análisis del sustrato, balance de masa y energía, capacidad y tecnología propuestas, concepto de implantación, costes de inversión y operación, y una estimación de ingresos.",
   "svc.teknik_danismanlik.faq.q3": "¿Puedo contratarles solo para la consultoría?",
-  "svc.teknik_danismanlik.faq.a3": "Sí. También trabajamos como consultores técnicos independientes en proyectos en los que otra empresa construye la planta."
+  "svc.teknik_danismanlik.faq.a3": "Sí. También trabajamos como consultores técnicos independientes en proyectos en los que otra empresa construye la planta.",
+  "home.scene.dusk_title": "El día termina. La producción sigue.",
+  "home.scene.dusk_sub": "El biogás no depende del sol ni del viento. Una planta bien alimentada produce energía día y noche.",
+  "home.scene.inside_title": "Dentro del digestor",
+  "home.scene.pin_membrane": "Membrana de gas",
+  "home.scene.pin_mixer": "Agitador",
+  "home.scene.pin_heating": "Tubos de calefacción",
+  "home.scene.note": "La vista exterior es ilustrativa.",
+  "home.scene.scroll": "Desplácese",
+  "home.twin.kicker": "MODELO INTERACTIVO",
+  "home.twin.title": "Conozca la planta de cerca.",
+  "home.twin.sub": "Seleccione una unidad del modelo para ver su función y su lugar en el proceso."
 }

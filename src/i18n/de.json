@@ -637,5 +637,16 @@
   "svc.teknik_danismanlik.faq.q2": "Was enthält eine Machbarkeitsstudie?",
   "svc.teknik_danismanlik.faq.a2": "Substratanalyse, Massen- und Energiebilanz, empfohlene Kapazität und Technologie, Lageplankonzept, Investitions- und Betriebskosten sowie eine Erlösprognose.",
   "svc.teknik_danismanlik.faq.q3": "Kann ich Sie auch nur für die Beratung beauftragen?",
-  "svc.teknik_danismanlik.faq.a3": "Ja. Wir arbeiten auch als unabhängige technische Berater bei Projekten, deren Anlage ein anderes Unternehmen baut."
+  "svc.teknik_danismanlik.faq.a3": "Ja. Wir arbeiten auch als unabhängige technische Berater bei Projekten, deren Anlage ein anderes Unternehmen baut.",
+  "home.scene.dusk_title": "Der Tag endet. Die Produktion nicht.",
+  "home.scene.dusk_sub": "Biogas ist nicht von Sonne oder Wind abhängig. Eine richtig beschickte Anlage erzeugt Tag und Nacht Energie.",
+  "home.scene.inside_title": "Im Inneren des Fermenters",
+  "home.scene.pin_membrane": "Gasmembran",
+  "home.scene.pin_mixer": "Rührwerk",
+  "home.scene.pin_heating": "Heizrohre",
+  "home.scene.note": "Außenansicht ist eine Illustration.",
+  "home.scene.scroll": "Scrollen",
+  "home.twin.kicker": "INTERAKTIVES MODELL",
+  "home.twin.title": "Lernen Sie die Anlage kennen.",
+  "home.twin.sub": "Wählen Sie im Modell eine Einheit und sehen Sie ihre Aufgabe und ihren Platz im Prozess."
 }

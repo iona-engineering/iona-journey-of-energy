@@ -637,5 +637,16 @@
   "home.calc.unit_mwe": "MWe",
   "home.calc.unit_kwth": "kWth",
   "home.calc.unit_mwh_year": "MWh/year",
-  "home.calc.unit_ton_year": "t/year"
+  "home.calc.unit_ton_year": "t/year",
+  "home.scene.dusk_title": "The day ends. Production doesn’t.",
+  "home.scene.dusk_sub": "Biogas does not depend on sun or wind. A properly fed plant produces energy day and night.",
+  "home.scene.inside_title": "Inside the digester",
+  "home.scene.pin_membrane": "Gas membrane",
+  "home.scene.pin_mixer": "Mixer",
+  "home.scene.pin_heating": "Heating pipes",
+  "home.scene.note": "Exterior view is illustrative.",
+  "home.scene.scroll": "Scroll",
+  "home.twin.kicker": "INTERACTIVE MODEL",
+  "home.twin.title": "Get to know the plant.",
+  "home.twin.sub": "Select a unit in the model to see what it does and where it fits in the process."
 }
