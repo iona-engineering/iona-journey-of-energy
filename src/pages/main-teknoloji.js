@@ -1,12 +1,12 @@
 import { initSolutionsCarousel } from '../lib/solutionsCarousel.js';
-import { initFadeIn, initThemeToggle, initParallax, initSiteSearch, initCardSpotlight, initMobileNav, initSmoothScroll, initPageCurtain, initFooterCurve, initDnaScroll } from '../common.js';
+import { initFadeIn, initThemeToggle, initParallax, initSiteSearch, initCardSpotlight, initMobileNav, initSmoothScroll, initProcessAccents, initFooterCurve, initDnaScroll } from '../common.js';
 import { initI18n, initLangSwitcher } from '../i18n.js';
 import { initQuoteModal } from '../lib/quoteModal.js';
 
 await initI18n();
 initSolutionsCarousel();
 initSmoothScroll();
-initPageCurtain();
+initProcessAccents();
 initFooterCurve();
 initLangSwitcher();
 initQuoteModal();

@@ -168,3 +168,15 @@ html:root:root {
 .iona-brand :is(#contact-form, #metrics, #partners) p.font-body-md:not(form *, .bg-white *) {
   color: rgba(255, 255, 255, 0.78) !important;
 }
+
+/* ── Sayfa geçişi ─────────────────────────────────────────────────────────
+   Yeni sayfa eskisinin üzerine belirir, üst şerit yerinde durur. Desteklemeyen
+   tarayıcıda sayfa düz açılır. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+#mobile-nav { view-transition-name: ust-serit; }
+::view-transition-group(ust-serit) { z-index: 1; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: sayfa-gelir .38s cubic-bezier(.22, .8, .3, 1) both; mix-blend-mode: normal; }
+@keyframes sayfa-gelir { from { opacity: 0; transform: translateY(14px); } }

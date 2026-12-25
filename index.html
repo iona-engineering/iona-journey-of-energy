@@ -2,6 +2,7 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <script>(function(){try{var t=localStorage.getItem('iona-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
+<script>(function(){try{if(sessionStorage.getItem('iona-gun')||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('iona-gun','1');document.documentElement.classList.add('gun-dogumu');}catch(e){}})();</script>
 <title>İONA Mühendislik | Biyogaz Tesisi Tasarımı ve Anahtar Teslim Biyogaz Çözümleri</title>
 <!-- SEO:start -->
 <link rel="canonical" href="https://ionaengineering.com/">
@@ -47,11 +48,6 @@
 <link rel="stylesheet" href="/src/styles/plant-tour.css">
 </head>
 <body class="iona-brand editorial-home over-scene bg-[var(--bg)] text-[var(--text)] font-body-md antialiased selection:bg-[var(--brand)] selection:text-white">
-
-<div id="iona-curtain" aria-hidden="true">
-<img class="iona-brand-logo" src="/images/iona-logo-kimlik.svg" alt="IONA — Simply, Engineered!" width="118" height="50">
-</div>
-
 
 <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 flex items-center justify-between px-safe-margin-mobile md:px-safe-margin-desktop py-5" id="mobile-nav">
 <a class="flex items-center flex-1" href="/">
@@ -173,8 +169,10 @@
 </div>
 </div>
 <span class="scene-scroll" aria-hidden="true" data-i18n="home.scene.scroll">Kaydırın</span>
+<div class="scene-dawn" aria-hidden="true"></div>
 </div>
 </section>
+<script>(function(){var r=document.documentElement,c=r.classList;if(!c.contains('gun-dogumu'))return;var on=0;function start(){if(on)return;on=1;c.add('gun-dogdu');setTimeout(end,2600);addEventListener('scroll',function(){if(scrollY>8)end();},{passive:true});}function end(){if(!c.contains('gun-dogumu'))return;c.remove('gun-dogumu','gun-dogdu');document.dispatchEvent(new Event('gundogdu'));}if(scrollY>8)return end();setTimeout(start,1500);Promise.all([].map.call(document.querySelectorAll('.scene-layer[src]'),function(i){return i.decode().catch(function(){});})).then(start);})();</script>
 
 <!-- Tesis turu: eski 3B modelin bilgi kartları, gerçek saha fotoğraflarıyla.
      Sekmeler src/lib/plantTour.js. Sahnedeki noktalar metnini buradaki

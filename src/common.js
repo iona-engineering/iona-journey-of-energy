@@ -79,15 +79,19 @@ export function getLenis() {
 /* Shared across every page: reveals .fade-in-element children as their
    containing .fade-in-section scrolls into view. */
 export function initFadeIn() {
-  const fadeSections = document.querySelectorAll('.fade-in-section');
-  const fadeObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.querySelectorAll('.fade-in-element').forEach((el) => el.classList.add('is-visible'));
+  if (reduceMotion) return;
+  /* Yalnız ekranın altında kalanlar gizlenip belirir; açılışta görünen içerik
+     hiç bekletilmez ve JS çalışmazsa hiçbir şey gizli kalmaz. */
+  const below = [...document.querySelectorAll('.fade-in-element')]
+    .filter((el) => el.getBoundingClientRect().top > innerHeight);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      target.classList.add('is-visible');
+      observer.unobserve(target);
     });
-  }, { root: null, rootMargin: '0px', threshold: 0.15 });
-
-  fadeSections.forEach((section) => fadeObserver.observe(section));
+  }, { rootMargin: '0px 0px -8% 0px' });
+  below.forEach((el) => { el.classList.add('will-fade'); observer.observe(el); });
 }
 
 /* Light/dark toggle. The initial .dark class is already applied by an
@@ -344,19 +348,9 @@ export function initParallax() {
   });
 }
 
-/* Phase 91: MPA "curtain" page transition. This is a static multi-page
-   site (7 separate HTML documents, no client-side router), so there's
-   no shared JS state to animate a transition *through* — instead,
-   every page's #iona-curtain (markup: right after <body>, see any
-   page) starts in its base CSS state already covering the viewport
-   (no flash, no JS needed for that part), and this reveals it shortly
-   after load. On a qualifying internal link click, it re-covers the
-   viewport and *delays* the real navigation until that animation
-   finishes, so the same green cover reads as one continuous curtain
-   across the page boundary: it closes over the old page, the browser
-   does a normal full navigation while hidden behind it, and the new
-   page's own copy of this same function reveals it again on arrival. */
-export { initPageCurtain } from './lib/pageAperture.js';
+/* Sayfalar arası geçiş tarayıcının kendi view transition'ı: kurumsal-kimlik.css
+   "Sayfa geçişi". JS yok, gezinme geciktirilmez. */
+export { initProcessAccents } from './lib/processAccents.js';
 
 /* Phase 91: footer "gradient curve" draw-on. One-shot: disconnects
    itself the moment it fires, since the curve should only ever draw

@@ -1,4 +1,4 @@
-import { initFadeIn, initThemeToggle, initSiteSearch, initCardSpotlight, initMobileNav, initSmoothScroll, initPageCurtain, initFooterCurve, initDnaScroll } from '../common.js';
+import { initFadeIn, initThemeToggle, initSiteSearch, initCardSpotlight, initMobileNav, initSmoothScroll, initProcessAccents, initFooterCurve, initDnaScroll } from '../common.js';
 import { initI18n, initLangSwitcher } from '../i18n.js';
 import { initQuoteModal } from '../lib/quoteModal.js';
 import { getSupabaseLite as getSupabase } from '../lib/supabaseLite.js';
@@ -7,7 +7,7 @@ import { t } from '../lib/dictText.js';
 
 await initI18n();
 initSmoothScroll();
-initPageCurtain();
+initProcessAccents();
 initFooterCurve();
 initLangSwitcher();
 initQuoteModal();

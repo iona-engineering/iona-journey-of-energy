@@ -138,18 +138,6 @@ img, video, canvas { max-width: 100%; }
 /* A broad, shallow camera stage gives the facility more of the first viewport. */
 #flux-catalog-stack { height: auto; padding-bottom: 1.5rem; }
 @media (max-width: 700px), (max-height: 700px), (prefers-reduced-motion: reduce) { #flux-catalog-stack > .sticky { position: relative; top: auto; } }
-/* Architectural aperture: warm paper leaves, amber seam and quiet wordmark. */
-#iona-curtain, #iona-curtain.is-revealed { position: fixed; inset: 0; z-index: 10000; display: block; background: transparent; transform: none; transition: none; pointer-events: none; visibility: hidden; overflow: hidden; }
-#iona-curtain.is-transitioning { visibility: visible; }
-.aperture-panel { position: absolute; top: 0; bottom: 0; width: calc(50% + 1px); background: #f6f3ec; }
-.aperture-left { left: 0; transform: translateX(-101%); border-right: 2px solid #df9d36; }
-.aperture-right { right: 0; transform: translateX(101%); background: #f0ece3; }
-.aperture-left::after { content: ''; position: absolute; right: 28px; top: 0; bottom: 0; width: 1px; background: #d9d1c3; }
-.aperture-right::after { content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 1px; background: #ddd5c8; }
-.aperture-signature { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 18px; width: min(80%, 480px); text-align: center; opacity: 0; }
-#iona-curtain .iona-wordmark-text { color: #222a22; font-size: 52px; line-height: 1; background: #f6f3ec; padding: 10px 22px; }
-.aperture-label { color: #795b32; font: 500 10px/1.5 'DM Sans', Arial, sans-serif; text-transform: uppercase; letter-spacing: .2em; background: #f6f3ec; padding: 5px 12px; }
-@media (prefers-reduced-motion: reduce) { #iona-curtain.is-transitioning { visibility: hidden; } }
 /* Unified typography: architectural headings, readable copy, stable technical digits. */
 :root { --iona-font-display: 'Fustat', Arial, sans-serif; --iona-font-body: 'DM Sans', Arial, sans-serif; --iona-font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace; }
 :root:not([data-font-override]) body { font-family: var(--iona-font-body); }

@@ -104,3 +104,19 @@
 .iona-brand.scene-dark.over-scene:not(:has(.mobile-nav-panel.is-open)) :is(.desktop-nav-link, .nav-lang-btn, #mobile-nav-toggle span) { color: #fff !important; }
 .iona-brand.scene-dark.over-scene:not(:has(.mobile-nav-panel.is-open)) .desktop-nav-link:is(:hover, [aria-current=page]) { box-shadow: inset 0 -2px 0 #fff; }
 .iona-brand.scene-dark.over-scene:not(:has(.mobile-nav-panel.is-open)) #mobile-nav > div > [data-i18n='nav.cta'] { background: #fff !important; color: #173d29 !important; }
+
+/* ── Gün doğumu: oturumun ilk açılışı ─────────────────────────────────────
+   index.html'deki satır içi script html.gun-dogumu ekler, görseller hazır
+   olunca html.gun-dogdu ile başlar. Başlık, kaydırınca battığı yerden doğar. */
+.gun-dogumu .scene-stage > .scene-dawn { position: absolute; inset: 0; z-index: 3; background: linear-gradient(#071326, #1c2b45 45%, #0b1220 70%); pointer-events: none; }
+.scene-dawn { display: none; }
+.gun-dogumu .scene-dawn { display: block; }
+.gun-dogumu :is(.scene-heading, .scene-intro, .scene-note, .scene-scroll, #mobile-nav) { opacity: 0; }
+.gun-dogdu .scene-dawn { animation: gun-ac 1.7s cubic-bezier(.3, 0, .3, 1) both; }
+.gun-dogdu .scene-world { animation: gun-yaklas 2.2s cubic-bezier(.2, .7, .2, 1) backwards; transform-origin: 37% 53%; }
+.gun-dogdu #scene .scene-heading { opacity: 1; animation: baslik-dogar 1.5s cubic-bezier(.16, .8, .25, 1) .35s backwards; }
+.gun-dogdu :is(.scene-intro, .scene-note, .scene-scroll, #mobile-nav) { opacity: 1; animation: sahne-belirir .7s ease-out 1.25s backwards; }
+@keyframes gun-ac { to { opacity: 0; } }
+@keyframes gun-yaklas { from { transform: scale(1.05); } }
+@keyframes baslik-dogar { from { transform: translateY(46svh); } }
+@keyframes sahne-belirir { from { opacity: 0; } }

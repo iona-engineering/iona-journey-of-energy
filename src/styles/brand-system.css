@@ -67,7 +67,6 @@
 .iona-brand #site-footer { background:#f3f6f0; color:#202e25; border-radius:40px 40px 0 0; border:0; }
 .iona-brand #site-footer :is(h2,h3,a) { color:#202e25; }
 .iona-brand #site-footer .iona-brand-logo { width:150px; }
-.iona-brand .aperture-logo { width:160px; height:auto; }
 .iona-brand .iona-ap-card { border:1px solid #dce4dc; border-radius:28px; background:#fff; color:#202e25; }
 .iona-brand .iona-ap-visual,.iona-brand .iona-ap-footer { background:#f3f6ef; border-color:#dce4dc; }
 .iona-brand :is(.iona-ap-close,.iona-ap-arrow) { border-radius:50%; border-color:#dce4dc; }
@@ -91,11 +90,6 @@
 .iona-brand #why-choose-us .accordion-item.active { background:#edf4e9; box-shadow:none; }
 .iona-brand #solutions .solutions-carousel .solution-tile .material-symbols-outlined { color:#247335; }
 .iona-brand #solutions .solutions-carousel li { border-color:#dce4dc; }
-.iona-brand .aperture-panel { background:#f1f4ee; }
-.iona-brand .aperture-left { border-color:#247335; border-radius:0 44px 44px 0; }
-.iona-brand .aperture-right { background:#edf3e8; border-radius:44px 0 0 44px; }
-.iona-brand .aperture-panel::after { display:none; }
-.iona-brand .aperture-label { background:#f1f4ee; color:#42634b; border-radius:999px; }
 .iona-brand #industries-track { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; width:auto; padding:0 var(--editorial-gutter) 48px; transform:none; }
 .iona-brand #industries-track .horizontal-gallery-panel { width:auto; min-width:0; height:clamp(420px,42vw,620px); border-radius:32px; overflow:hidden; padding:36px; }
 .iona-brand #industries-track .horizontal-gallery-panel h2 { font-size:clamp(1.8rem,3vw,3rem); }

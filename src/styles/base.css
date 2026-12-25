@@ -605,18 +605,9 @@ html {
     line-height: 1;
 }
 
-.fade-in-element {
-    opacity: 0;
-    transform: translateY(20px) translateZ(0);
-    transition: opacity 800ms ease-out, transform 800ms ease-out;
-    will-change: transform, opacity;
-    backface-visibility: hidden;
-}
-
-.fade-in-element.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+/* will-fade'i initFadeIn (common.js) yalnız ekranın altındakilere ekler. */
+.fade-in-element { transition: opacity 500ms ease-out, transform 600ms cubic-bezier(.2, .7, .2, 1); }
+.fade-in-element.will-fade:not(.is-visible) { opacity: 0; transform: translateY(12px); }
 
 .delay-100 { transition-delay: 100ms; }
 .delay-200 { transition-delay: 200ms; }
@@ -1170,41 +1161,6 @@ html {
     height: 16px;
     border-radius: 50%;
     border: 2px solid var(--brand-yellow);
-}
-
-/* Phase 91: MPA "curtain" page transition — a distinct element from
-   #preloader above/below (that one intentionally follows the site's
-   light/dark theme per an earlier explicit correction; this is a new,
-   deliberately fixed-brand-green element, not a recolor of it). z-index
-   90, just under #preloader's own z-[100] (index.html), so on first
-   load the preloader's bubble/logo animation still shows on top while
-   this sits beneath it already covering the page; see initPageCurtain
-   in common.js for why the JS side never touches transform directly. */
-#iona-curtain {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    background: #247335;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform: translateY(0);
-    transition: transform 600ms cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-#iona-curtain.is-revealed {
-    transform: translateY(-100%);
-    pointer-events: none;
-}
-
-#iona-curtain .iona-wordmark-text {
-    color: #ffffff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #iona-curtain {
-        transition: none;
-    }
 }
 
 /* Phase 91: footer "gradient curve" — draws itself in via

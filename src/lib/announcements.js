@@ -6,7 +6,11 @@ let dismissCurrent = null;
 
 export function applyAnnouncementPopup(list, pageId) {
   if (pageId !== 'home' || !Array.isArray(list)) return;
-  openAnnouncementModal(list.filter(a => a.showInPopup && a.title));
+  const open = () => openAnnouncementModal(list.filter(a => a.showInPopup && a.title));
+  /* Gün doğumu (index.html, ilk açılış) sürerken pencere onu örtmesin. */
+  if (document.documentElement.classList.contains('gun-dogumu')) {
+    document.addEventListener('gundogdu', () => setTimeout(open, 1200), { once: true });
+  } else open();
 }
 
 export function openAnnouncementModal(cards, startIndex = 0) {
