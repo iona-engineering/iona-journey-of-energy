@@ -397,7 +397,7 @@
   "home.datawall.item3_value": "8,25–8,75",
   "home.datawall.item3_label": "kW / MW",
   "home.footer.cta_label": "Contactez-nous",
-  "home.footer.email_big": "HELLO@<wbr>IONA-TR.COM",
+  "home.footer.email_big": "hello@<wbr>iona-tr.com",
   "home.calc.title": "Calculateur de rendement biogaz et énergie",
   "home.calc.lead": "Saisissez votre type de déchet et la quantité journalière pour voir instantanément le potentiel énergétique approximatif de votre installation.",
   "home.calc.waste_label": "Type de déchet",

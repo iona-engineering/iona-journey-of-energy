@@ -81,6 +81,9 @@
   .scene-intro { right: 1.25rem; left: 1.25rem; bottom: 3.6rem; }
   .scene-scroll { display: none !important; }
   .iona-brand .scene-note { left: 1.25rem; right: auto; bottom: 1.4rem; }
+  /* Hareketsiz görünümde not düğmenin üstüne biniyordu. */
+  #scene:not(.is-live) .scene-intro { bottom: calc(100svh + 4rem); }
+  #scene:not(.is-live) .scene-note { bottom: calc(100svh + 1.4rem); }
   .scene-inside { --x: calc(50vw - var(--w) * .39); }
   .scene-inside h2 { left: 1.25rem; bottom: 11rem; }
   .scene-pins { left: 1.25rem; top: auto; bottom: 1.6rem; width: auto; height: auto; display: grid; gap: .3rem; }

@@ -108,7 +108,7 @@
    space under the last paragraph. Letting the image grow instead puts the copy
    flush at the card's foot, so a short card reads as full rather than empty. */
 .iona-brand #industries-track .horizontal-gallery-panel > img { position:relative; flex:1 1 280px; min-height:280px; width:100%; object-fit:cover; }
-.iona-brand #industries-track .horizontal-gallery-panel > .absolute { display:none; }
+.iona-brand #industries-track .horizontal-gallery-panel > div.absolute { display:none; }
 .iona-brand #industries-track .horizontal-gallery-panel > .relative { padding:clamp(28px,2.4vw,40px); max-width:none; color:#202e25; }
 /* These panels are NOT structurally identical — only the first carries the
    "Sektörel Etki" eyebrow — so positional selectors (`> span:first-child`,
@@ -176,9 +176,6 @@
 .iona-brand #about-teaser { background:linear-gradient(115deg,#fff 30%,#faf5e9); }
 .iona-brand #about-teaser .engineering-panel { background:#f2efe2; }
 .iona-brand #about-teaser .engineering-panel p { background:#f2efe2; }
-.iona-brand #solutions { background:radial-gradient(ellipse at 50% 45%,#f1e4bf 0, #faf7ee 48%,#f1f4ee 90%); }
-.iona-brand #solutions .solutions-carousel .solution-tile:nth-child(3n+1) > div:first-child { background:#faedcc; }
-.iona-brand #solutions .solutions-carousel .solution-tile:nth-child(3n+1) .material-symbols-outlined { color:#936017; }
 /* ── Çözümlerimiz carousel controls ──────────────────────────────────────────
    These were the one part of the section still speaking the old language: hard
    hairline rings on bare background, raw `monospace` numerals, and a flat
@@ -229,13 +226,12 @@
 .iona-brand #contact-form { background:linear-gradient(120deg,#f6efdf,#f8f8f2 65%); }
 .iona-brand #contact-mail-form { position:relative; z-index:1; }
 .iona-brand #partners { background:#faf7ef; }
-.iona-brand .partner-tile:nth-child(3n+1) { background:#f3ead5; }
 .iona-brand #data-wall [aria-hidden=true] { background:#b9dac5; width:12px; height:12px; }
 .iona-brand #data-wall > div > .grid > div:nth-child(2) .text-7xl { color:#875615; }
 .iona-brand .hero-kicker::before { box-shadow:5px 0 0 #b9dac5; }
 .iona-brand #site-footer { background:linear-gradient(115deg,#f0f4e9 35%,#f6edda); }
 .iona-brand .editorial-bento .bento-card-stat { border-bottom:4px solid #b9dac5; }
-.iona-brand .process-accent .process-warm { color:#d89726; stroke:currentColor; }
+.iona-brand .process-accent .process-warm { color:#8fbf9f; stroke:currentColor; }
 .iona-brand .process-accent svg { transform:translateY(var(--process-shift,0)); }
 .iona-brand #about-teaser > .process-accent { width:35%; height:270px; top:auto; bottom:0; opacity:.3; }
 .iona-brand #solutions > .process-accent { width:42%; height:270px; top:20px; opacity:.32; }

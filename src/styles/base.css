@@ -1968,11 +1968,7 @@ html {
 .ionaflux-phone {
     display: flex;
     justify-content: center;
-    /* Two stacked drop-shadows instead of one — a big soft ambient
-       throw plus a tighter, closer one standing in for a realistic
-       diffused contact shadow where the phone "sits" on the titanium
-       canvas. */
-    filter: drop-shadow(0 40px 70px rgba(0, 0, 0, 0.55)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(0 24px 40px rgba(23, 61, 41, 0.22));
 }
 
 .ionaflux-phone-frame {

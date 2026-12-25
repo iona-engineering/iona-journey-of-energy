@@ -187,7 +187,7 @@ export default function PhoneMockup() {
 
   return (
     <div className="ionaflux-phone-stage">
-      <div className="ionaflux-demo-badge">✨ İnteraktif Canlı Demo — Sekmelere Dokunun</div>
+      <div className="ionaflux-demo-badge">İnteraktif demo: sekmelere dokunun</div>
 
       <div className="ionaflux-phone-ground" aria-hidden="true" />
 

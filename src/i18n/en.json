@@ -555,7 +555,7 @@
   "home.datawall.item3_value": "8.25-8.75",
   "home.datawall.item3_label": "kW / MW",
   "home.footer.cta_label": "Get in Touch",
-  "home.footer.email_big": "HELLO@<wbr>IONA-TR.COM",
+  "home.footer.email_big": "hello@<wbr>iona-tr.com",
   "home.calc.title": "Biogas & Energy Yield Calculator",
   "home.calc.lead": "Enter your waste type and daily amount to instantly see the approximate energy potential of your plant.",
   "home.calc.waste_label": "Waste Type",

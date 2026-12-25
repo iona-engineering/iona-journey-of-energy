@@ -252,7 +252,7 @@ async function applyGlobalOverrides() {
       title: 'Enerjinin geleceğini birlikte tasarlıyoruz.',
       category: 'Tasarım önizlemesi',
       description: 'Yeni IONA duyuru tasarımı: mühendislik haberleri, etkinlikler ve güncellemeler için daha sade bir okuma deneyimi.\n\nBu örnek yalnızca yerel önizlemede gösterilir. Yönetim panelinden duyuru kaydettiğinizde yerini kendi içeriğiniz alır.',
-      bannerImage: '/images/digester-dome-facility.webp',
+      bannerImage: '/images/field/facility-aerial.webp',
       showInPopup: true,
       ctaEnabled: true,
       ctaText: 'Duyuruları İncele',

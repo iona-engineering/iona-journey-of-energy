@@ -180,3 +180,19 @@ html:root:root {
 ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: sayfa-gelir .38s cubic-bezier(.22, .8, .3, 1) both; mix-blend-mode: normal; }
 @keyframes sayfa-gelir { from { opacity: 0; transform: translateY(14px); } }
+
+/* ── Tek düğme biçimi, sakin çizimler ─────────────────────────────────────
+   Dolgulu düğmeler sayfadan sayfaya hap, keskin köşe ve 6px arasında değişiyordu. */
+.iona-brand :is(#biogaz-cta, #contact-form button[type='submit'], a[data-quote-cta], a[data-i18n^='flux.cta.'], main a[class*='bg-[var(--brand'], section a[class*='bg-[var(--brand'], #cta a[class*='bg-white']) { border-radius: 6px !important; }
+.iona-brand #cta { border-radius: 10px; }
+.iona-brand #biogaz-hesaplayici .biogaz-atik-pill { border-radius: 6px; }
+.iona-brand .iona-slider-industrial::-webkit-slider-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--k-green); }
+.iona-brand .iona-slider-industrial::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--k-green); }
+/* Dar ekranda süs çizimi ve dikey filigran metnin altına giriyordu. */
+@media (max-width: 1023px) { .iona-brand :is(.process-accent, .watermark-edge) { display: none; } }
+/* Alt çizgide noktasız ı çıkmasın: lang=tr'de küçük harfe çevirme I'yı ı yapar. */
+.iona-brand.editorial-home #site-footer a[href^='mailto'] { text-transform: none; }
+.iona-brand #etki-hero h1 { font-size: clamp(2.2rem, 4.6vw, 4.5rem) !important; line-height: 1.08; }
+.iona-brand #etki-hero { min-height: 0; padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+@media (min-width: 901px) { .iona-brand .partner-tile:nth-child(6) { grid-column: 1 / -1; } }
+.iona-brand .ionaflux-demo-badge { background: #fff; color: #173d29; border-color: #b9dac5; box-shadow: none; animation: none; }

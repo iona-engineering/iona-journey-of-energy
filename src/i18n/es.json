@@ -397,7 +397,7 @@
   "home.datawall.item3_value": "8,25–8,75",
   "home.datawall.item3_label": "kW / MW",
   "home.footer.cta_label": "Contáctenos",
-  "home.footer.email_big": "HELLO@<wbr>IONA-TR.COM",
+  "home.footer.email_big": "hello@<wbr>iona-tr.com",
   "home.calc.title": "Calculadora de rendimiento de biogás y energía",
   "home.calc.lead": "Introduzca su tipo de residuo y la cantidad diaria y vea al instante el potencial energético aproximado de su planta.",
   "home.calc.waste_label": "Tipo de residuo",

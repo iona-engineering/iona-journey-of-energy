@@ -397,7 +397,7 @@
   "home.datawall.item3_value": "8,25–8,75",
   "home.datawall.item3_label": "kW / MW",
   "home.footer.cta_label": "Свяжитесь с нами",
-  "home.footer.email_big": "HELLO@<wbr>IONA-TR.COM",
+  "home.footer.email_big": "hello@<wbr>iona-tr.com",
   "home.calc.title": "Калькулятор выхода биогаза и энергии",
   "home.calc.lead": "Укажите тип отходов и суточный объём — и сразу увидите примерный энергетический потенциал вашей установки.",
   "home.calc.waste_label": "Тип отходов",

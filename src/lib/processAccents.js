@@ -18,7 +18,7 @@ export function initProcessAccents() {
   const reactor = `<ellipse cx="154" cy="70" rx="77" ry="24"/><path d="M77 70v90c0 33 154 33 154 0V70M77 125h-42v55H0M231 128h40q15 0 15-15V60h34"/><ellipse cx="154" cy="160" rx="77" ry="24"/><path class="process-warm" d="M100 70q54-74 108 0M154 105v40m-25-16 50 0"/><circle cx="285" cy="100" r="7"/><path class="process-pulse" d="M231 128h40q15 0 15-15V60h34"/>`;
   diagrams['biogaz-hesaplayici'] = reactor;
   diagrams['solutions'] = cycle;
-  diagrams['partners'] = `<defs><linearGradient id="iona-field-curve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d9937"/><stop offset="1" stop-color="#ffc700"/></linearGradient></defs><path d="M40 -20C70 95 210 95 280 240" stroke="url(#iona-field-curve)" stroke-width="5" stroke-linecap="round"/>`;
+  diagrams['partners'] = `<defs><linearGradient id="iona-field-curve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d9937"/><stop offset="1" stop-color="#b9dac5"/></linearGradient></defs><path d="M40 -20C70 95 210 95 280 240" stroke="url(#iona-field-curve)" stroke-width="5" stroke-linecap="round"/>`;
   diagrams['contact-form'] = cycle;
   Object.entries(diagrams).forEach(([id, markup]) => {
     const host = document.getElementById(id);
