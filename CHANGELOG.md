@@ -7,6 +7,7 @@
 - **Sinematik açılış:** kaydırdıkça gündüzden geceye geçilir, kubbeden çürütücünün içine girilir. İçerideki noktalara basınca ekipman bilgisi açılır.
 - **Üst şerit saydam:** açılış sahnesinde arka planla birleşir, gece beyaza döner.
 - **3D model kaldırıldı,** yerine gerçek saha fotoğraflı tesis turu geldi. Modeldeki bilgiler yalnız Türkçeydi, artık 7 dilde.
+- **Doğrulanmamış rakamlar kaldırıldı:** Hakkımızda, Hizmetler ve ana sayfanın gizli bölümleri.
 - **Hız:** açılışta içerik zıplaması giderildi, Sektörler arka planı 360 KB'tan 88 KB'a indi, telefonlar tesis görselinin ara boyunu (1800w) alıyor.
 - **Kubbede IONA logosu** ve genel gözden geçirme: Sektörler fotoğrafları geri geldi, başka firmanın logosu görünen fotoğraf değişti, sarı/turuncu kalıntılar ve farklı düğme biçimleri kaldırıldı, alttaki e-postanın yazımı düzeldi.
 - **Geçişler yenilendi:** sayfa arası perde kalktı, sayfalar yumuşakça birbirine geçiyor. Ana sayfa ilk açılışta gün doğumuyla başlıyor.

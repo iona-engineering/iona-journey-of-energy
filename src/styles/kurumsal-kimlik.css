@@ -86,11 +86,6 @@
 .iona-brand :is(.bg-decorated, .bg-\[var\(--section-alt\)\]) { background: var(--k-neutral) !important; }
 .iona-brand :is(.rounded-2xl, .rounded-3xl, .rounded-\[28px\], .rounded-\[24px\]) { border-radius: 10px; }
 
-/* ── Doğrulanmamış metrikler (önizleme) ───────────────────────────────────
-   Kılavuz: "Performans iddialarını doğrulanmış ölçüm ve koşullarla verin."
-   Kaynağı olmayan rakam bölümleri, gerçek değerler onaylanana kadar gizli. */
-.iona-brand #data-wall, .iona-brand #stats { display: none; }
-
 /* Logo: kılavuzdaki kilitli logo + "Simply, Engineered!" sloganı */
 .iona-brand .iona-brand-logo { width: 116px; height: auto; }
 @media (max-width: 767px) { .iona-brand .iona-brand-logo { width: 96px; } }
@@ -200,3 +195,5 @@ html:root:root {
 #ionaflux-phone-mockup-root { min-height: 592px; }
 @media (min-width: 1024px) { #ionaflux-phone-mockup-root { min-height: 772px; } }
 @media (min-width: 1280px) { #ionaflux-phone-mockup-root { min-height: 848px; } }
+/* Hakkımızda: doğrulanmamış rakam kartları kalktı; solda misyon, sağda fotoğraf ve değerler. */
+@media (min-width: 601px) { .iona-brand .editorial-bento .bento-card-media { grid-column: span 2; } }

@@ -43,6 +43,7 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 - **Page transitions** are native cross-document view transitions (`kurumsal-kimlik.css`, "Sayfa geçişi"). No JS, navigation is never delayed; the old curtain is gone. Browsers without support just navigate.
 - The IONA wordmark on the opening dome is baked into `public/images/sahne/tesis-*.webp` (projected on the dome from `iona-logo-kimlik.svg`); do not overlay it in CSS.
 - Filled buttons are 6px everywhere (`kurumsal-kimlik.css`, "Tek düğme biçimi"); never write the e-mail uppercase and lowercase it in CSS (lang=tr gives a dotless ı).
+- Company figures (years, projects, engineers, uptime, yield %) were removed on 2026-12-25 because the owner could not confirm them. Do not re-add without confirmed values.
 - **Sunrise intro**: first home visit per session only. Inline scripts in `index.html` add `html.gun-dogumu` / `gun-dogdu` and fire `gundogdu` when done (the announcement popup waits for it).
 - `.fade-in-element` is hidden by JS (`will-fade`) and only below the first screen, so nothing visible at load waits for an animation.
 - The top bar is transparent while `#scene` is under it (`body.over-scene`, `body.scene-dark`, set in `openingScene.js`).
