@@ -41,6 +41,7 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 - The pins inside `#scene` read their text from the tour's `[data-equip]` nodes. Edit the copy once, there.
 - There is no WebGL and no Three.js on the site any more. The old model, its build scripts and assets are in git history before this date. Don't reintroduce it without a reason.
 - **Page transitions** are native cross-document view transitions (`kurumsal-kimlik.css`, "Sayfa geçişi"). No JS, navigation is never delayed; the old curtain is gone. Browsers without support just navigate.
+- `#scene` is `user-select: none` on purpose: Safari paints selected image layers with the green `::selection`. When a `sahne/` image changes, bump its `?v=` in `index.html` (images are cached for a day).
 - The IONA wordmark on the opening dome is baked into `public/images/sahne/tesis-*.webp` (projected on the dome from `iona-logo-kimlik.svg`); do not overlay it in CSS.
 - Filled buttons are 6px everywhere (`kurumsal-kimlik.css`, "Tek düğme biçimi"); never write the e-mail uppercase and lowercase it in CSS (lang=tr gives a dotless ı).
 - Company figures (years, projects, engineers, uptime, yield %) were removed on 2026-12-25 because the owner could not confirm them. Do not re-add without confirmed values.

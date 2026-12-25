@@ -125,3 +125,9 @@
 @keyframes gun-yaklas { from { transform: scale(1.05); } }
 @keyframes baslik-dogar { from { transform: translateY(46svh); } }
 @keyframes sahne-belirir { from { opacity: 0; } }
+
+/* Safari, sahneye art arda tıklanınca görsel katmanlarını "seçili" sayıp gökyüzünü
+   seçim yeşiline boyuyordu. Sahne metin değil, görüntü: seçilemez. */
+#scene, #scene * { -webkit-user-select: none; user-select: none; }
+#scene ::selection { background: transparent; }
+#scene img { -webkit-user-drag: none; }
