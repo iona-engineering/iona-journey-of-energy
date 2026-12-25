@@ -44,8 +44,9 @@
 <link rel="stylesheet" href="/src/styles/brand-system.css">
 <link rel="stylesheet" href="/src/styles/kurumsal-kimlik.css">
 <link rel="stylesheet" href="/src/styles/opening-scene.css">
+<link rel="stylesheet" href="/src/styles/plant-tour.css">
 </head>
-<body class="iona-brand editorial-home bg-[var(--bg)] text-[var(--text)] font-body-md antialiased selection:bg-[var(--brand)] selection:text-white">
+<body class="iona-brand editorial-home over-scene bg-[var(--bg)] text-[var(--text)] font-body-md antialiased selection:bg-[var(--brand)] selection:text-white">
 
 <div id="iona-curtain" aria-hidden="true">
 <img class="iona-brand-logo" src="/images/iona-logo-kimlik.svg" alt="IONA — Simply, Engineered!" width="118" height="50">
@@ -160,31 +161,130 @@
 <img class="scene-layer scene-inside-photo" data-scene-src="/images/sahne/curutucu-ici-2400w.webp" data-scene-srcset="/images/sahne/curutucu-ici-1200w.webp 1200w, /images/sahne/curutucu-ici-2400w.webp 2400w" sizes="max(100vw, 178vh)" alt="" decoding="async">
 <h2 data-i18n="home.scene.inside_title">Çürütücünün içi</h2>
 <ul class="scene-pins">
-<li class="scene-pin pin-membrane" data-i18n="home.scene.pin_membrane">Gaz membranı</li>
-<li class="scene-pin pin-mixer" data-i18n="home.scene.pin_mixer">Karıştırıcı</li>
-<li class="scene-pin pin-heating" data-i18n="home.scene.pin_heating">Isıtma boruları</li>
+<li class="scene-pin pin-membrane"><button type="button" data-equip-ref="membrane" aria-expanded="false" aria-controls="scene-card"><span data-i18n="home.scene.pin_membrane">Gaz membranı</span></button></li>
+<li class="scene-pin pin-mixer"><button type="button" data-equip-ref="mixer" aria-expanded="false" aria-controls="scene-card"><span data-i18n="home.scene.pin_mixer">Karıştırıcı</span></button></li>
+<li class="scene-pin pin-heating"><button type="button" data-equip-ref="heating" aria-expanded="false" aria-controls="scene-card"><span data-i18n="home.scene.pin_heating">Isıtma boruları</span></button></li>
 </ul>
+<div class="scene-card" id="scene-card" role="region" aria-live="polite" hidden>
+<h3></h3>
+<p class="scene-card-desc"></p>
+<p class="scene-card-spec"></p>
+<button type="button" class="scene-card-close" data-i18n="home.tour.close">Kapat</button>
+</div>
 </div>
 <span class="scene-scroll" aria-hidden="true" data-i18n="home.scene.scroll">Kaydırın</span>
 </div>
 </section>
 
-<section id="hero" aria-labelledby="hero-title">
-<div class="hero-grid">
-<div class="hero-copy" id="hero-copy">
-<p class="hero-kicker" data-i18n="home.twin.kicker">ETKİLEŞİMLİ MODEL</p>
-<h2 id="hero-title" class="hero-editorial-title" data-i18n="home.twin.title">Tesisi yakından tanıyın.</h2>
-<p class="hero-editorial-sub" data-i18n="home.twin.sub">Modelde bir üniteyi seçin; görevini ve prosesteki yerini görün.</p>
+<!-- Tesis turu: eski 3B modelin bilgi kartları, gerçek saha fotoğraflarıyla.
+     Sekmeler src/lib/plantTour.js. Sahnedeki noktalar metnini buradaki
+     [data-equip] düğümlerinden alır — tek kaynak burası. -->
+<section id="tesis-turu" aria-labelledby="tour-title">
+<div class="tour-head">
+<h2 id="tour-title" data-i18n="home.tour.title">Tesisi yakından tanıyın.</h2>
+<p data-i18n="home.tour.sub">Atığın tesise girişinden elektriğe beş adım. Bir adımı seçin, ekipmanı yakından inceleyin.</p>
 </div>
-<div class="hero-model-column">
-<div id="iona-digital-twin-root" aria-label="Etkileşimli biyogaz tesisi"></div>
-<div class="hero-model-caption"><span class="editorial-meta" data-i18n="home.hero.model_caption_1">IONA / TESİS ANATOMİSİ</span><span class="editorial-meta" data-i18n="home.hero.model_caption_2">01—05 / ETKİLEŞİMLİ MODEL</span></div>
+<div class="tour-tabs" role="tablist" aria-labelledby="tour-title">
+<button type="button" role="tab" id="tour-tab-feed" aria-controls="tour-feed" aria-selected="true"><span class="tour-step" aria-hidden="true">1</span><span data-i18n="home.tour.feed.title">Besleme havuzu</span></button>
+<button type="button" role="tab" id="tour-tab-pump" aria-controls="tour-pump" aria-selected="false" tabindex="-1"><span class="tour-step" aria-hidden="true">2</span><span data-i18n="home.tour.pump.title">Pompa odası</span></button>
+<button type="button" role="tab" id="tour-tab-digester" aria-controls="tour-digester" aria-selected="false" tabindex="-1"><span class="tour-step" aria-hidden="true">3</span><span data-i18n="home.tour.digester.title">Çürütücü</span></button>
+<button type="button" role="tab" id="tour-tab-chp" aria-controls="tour-chp" aria-selected="false" tabindex="-1"><span class="tour-step" aria-hidden="true">4</span><span data-i18n="home.tour.chp.title">Kojenerasyon</span></button>
+<button type="button" role="tab" id="tour-tab-scada" aria-controls="tour-scada" aria-selected="false" tabindex="-1"><span class="tour-step" aria-hidden="true">5</span><span data-i18n="home.tour.scada.title">Kontrol odası</span></button>
+</div>
+<div class="tour-panel" role="tabpanel" id="tour-feed" aria-labelledby="tour-tab-feed">
+<div class="tour-photo"><img data-img-key="home_tour_feed" src="/images/equipment/feed-pool.webp" srcset="/images/equipment/feed-pool-800w.webp 800w, /images/equipment/feed-pool-1200w.webp 1200w, /images/equipment/feed-pool.webp 1800w" sizes="(min-width: 900px) 55vw, 100vw" width="1800" height="1350" alt="Besleme havuzu" loading="lazy" decoding="async"></div>
+<div class="tour-body">
+<h3 data-i18n="home.tour.feed.title">Besleme havuzu</h3>
+<p class="tour-desc" data-i18n="home.tour.feed.desc">Günlük gelen taze atıkların karıştırılıp sisteme hazırlandığı ön kabul ünitesi.</p>
+<details name="tour-feed" data-equip="feedmixer" data-photo="/images/equipment/feed-pool.webp" data-srcset="/images/equipment/feed-pool-800w.webp 800w, /images/equipment/feed-pool-1200w.webp 1200w, /images/equipment/feed-pool.webp 1800w">
+<summary><span data-i18n="home.tour.feedmixer.name">Dalgıç karıştırıcı</span></summary>
+<p data-i18n="home.tour.feedmixer.desc">Farklı atık türlerini harmanlar, çürütücüye her gün aynı kıvamda besin hazırlar.</p>
+<p class="tour-spec" data-i18n="home.tour.feedmixer.spec">22 kW · paslanmaz çelik pervane · seviye sensörüyle otomatik çalışma</p>
+</details>
+<a class="tour-link" href="/hizmetler/substrat-hazirlama.html" data-i18n="home.tour.link">Ayrıntılı bilgi</a>
 </div>
 </div>
-<div class="hero-metrics">
-<div class="hero-metric"><span>01</span><div><strong data-i18n="home.hero.metric1_value">Fizibiliteden devreye almaya</strong><p data-i18n="home.hero.metric1_label">Tek sözleşme, tek muhatap</p></div></div>
-<div class="hero-metric"><span>02</span><div><strong data-i18n="home.hero.metric2_value">Anahtar teslim (EPC)</strong><p data-i18n="home.hero.metric2_label">Tasarım, imalat, montaj ve otomasyon</p></div></div>
-<div class="hero-metric"><span>03</span><div><strong data-i18n="home.hero.metric3_value">Teslimden sonra da</strong><p data-i18n="home.hero.metric3_label">IonaFlux ile tesis takibi ve teknik destek</p></div></div>
+<div class="tour-panel" role="tabpanel" id="tour-pump" aria-labelledby="tour-tab-pump">
+<div class="tour-photo"><img data-img-key="home_tour_pump" src="/images/equipment/pump-room.webp" srcset="/images/equipment/pump-room-800w.webp 800w, /images/equipment/pump-room-1200w.webp 1200w, /images/equipment/pump-room.webp 1350w" sizes="(min-width: 900px) 55vw, 100vw" width="1350" height="1800" alt="Pompa odası" loading="lazy" decoding="async"></div>
+<div class="tour-body">
+<h3 data-i18n="home.tour.pump.title">Pompa odası</h3>
+<p class="tour-desc" data-i18n="home.tour.pump.desc">Substratın ve atığın tesis içindeki transferinin yönetildiği hidrolik merkez.</p>
+<details name="tour-pump" data-equip="lobe" data-photo="/images/equipment/pump-room-lobe-pump.webp">
+<summary><span data-i18n="home.tour.lobe.name">Loblu pompa</span></summary>
+<p data-i18n="home.tour.lobe.desc">Katı madde oranı yüksek çamuru tıkanmadan taşıyan pozitif deplasmanlı pompa.</p>
+<p class="tour-spec" data-i18n="home.tour.lobe.spec">80 m³/h · değiştirilebilir aşınma plakaları · kuru çalışmaya karşı koruma</p>
+</details>
+<details name="tour-pump" data-equip="macerator" data-photo="/images/equipment/pump-room-macerator.webp">
+<summary><span data-i18n="home.tour.macerator.name">Maseratör</span></summary>
+<p data-i18n="home.tour.macerator.desc">Pompaya ve boruya zarar verebilecek lif, plastik ve sert parçaları öğütür.</p>
+<p class="tour-spec" data-i18n="home.tour.macerator.spec">Çift şaftlı kesici · sertleştirilmiş çelik bıçak · sıkışmada otomatik ters dönüş</p>
+</details>
+<a class="tour-link" href="/teknoloji.html" data-i18n="home.tour.link">Ayrıntılı bilgi</a>
+</div>
+</div>
+<div class="tour-panel" role="tabpanel" id="tour-digester" aria-labelledby="tour-tab-digester">
+<div class="tour-photo"><img data-img-key="home_tour_digester" src="/images/equipment/digester-exterior.webp" width="1800" height="1350" alt="Çürütücü" loading="lazy" decoding="async"></div>
+<div class="tour-body">
+<h3 data-i18n="home.tour.digester.title">Çürütücü</h3>
+<p class="tour-desc" data-i18n="home.tour.digester.desc">Organik atığın oksijensiz ortamda biyogaza dönüştüğü reaktör. Kojenerasyonun atık ısısıyla ısıtılır.</p>
+<details name="tour-digester" data-equip="mixer" data-photo="/images/equipment/digester-mixer.webp">
+<summary><span data-i18n="home.tour.mixer.name">Karıştırıcı</span></summary>
+<p data-i18n="home.tour.mixer.desc">Duvara eğimli monte edilir. Tek şaft üzerindeki iki pervane yüzeyde kabuk, tabanda çökelti oluşmasını önler.</p>
+<p class="tour-spec" data-i18n="home.tour.mixer.spec">15–22 kW · iki pervane, Ø880–1000 mm · 45 dereceye kadar eğimli montaj</p>
+</details>
+<details name="tour-digester" data-equip="heating" data-photo="/images/equipment/digester-heat-exchanger.webp">
+<summary><span data-i18n="home.tour.heating.name">Isıtma boruları</span></summary>
+<p data-i18n="home.tour.heating.desc">Bakterilerin ihtiyaç duyduğu sıcaklığı sabit tutan kapalı devre ısıtma sistemi.</p>
+<p class="tour-spec" data-i18n="home.tour.heating.spec">38–42 °C · AISI 316 paslanmaz çelik · kojenerasyon ısısıyla beslenir</p>
+</details>
+<details name="tour-digester" data-equip="membrane" data-photo="/images/field/reactor-membrane.webp" data-srcset="/images/field/reactor-membrane-800w.webp 800w, /images/field/reactor-membrane.webp 1200w">
+<summary><span data-i18n="home.tour.membrane.name">Gaz membranı</span></summary>
+<p data-i18n="home.tour.membrane.desc">Üretilen biyogazı çürütücünün üstünde toplar. Depolanan gaz arttıkça ve azaldıkça iç membran hareket eder.</p>
+<p class="tour-spec" data-i18n="home.tour.membrane.spec">Çift membranlı kubbe · üretim ile tüketim arasındaki farkı dengeler</p>
+</details>
+<details name="tour-digester" data-equip="sensors" data-photo="/images/equipment/digester-sensors.webp">
+<summary><span data-i18n="home.tour.sensors.name">Sensörler</span></summary>
+<p data-i18n="home.tour.sensors.desc">Reaktörün içindeki kritik değerleri kesintisiz ölçer ve kontrol odasına iletir.</p>
+<p class="tour-spec" data-i18n="home.tour.sensors.spec">Radar seviye · PT100 sıcaklık · gaz basıncı · pH ve redoks</p>
+</details>
+<a class="tour-link" href="/hizmetler/biyogaz-tesisi-tasarimi.html" data-i18n="home.tour.link">Ayrıntılı bilgi</a>
+</div>
+</div>
+<div class="tour-panel" role="tabpanel" id="tour-chp" aria-labelledby="tour-tab-chp">
+<div class="tour-photo"><img data-img-key="home_tour_chp" src="/images/equipment/engine-room.webp" srcset="/images/equipment/engine-room-800w.webp 800w, /images/equipment/engine-room-1200w.webp 1200w, /images/equipment/engine-room.webp 1800w" sizes="(min-width: 900px) 55vw, 100vw" width="1800" height="1350" alt="Kojenerasyon" loading="lazy" decoding="async"></div>
+<div class="tour-body">
+<h3 data-i18n="home.tour.chp.title">Kojenerasyon</h3>
+<p class="tour-desc" data-i18n="home.tour.chp.desc">Biyogazın elektriğe ve ısıya dönüştürüldüğü ünite.</p>
+<details name="tour-chp" data-equip="engine" data-photo="/images/equipment/engine-room.webp" data-srcset="/images/equipment/engine-room-800w.webp 800w, /images/equipment/engine-room-1200w.webp 1200w, /images/equipment/engine-room.webp 1800w">
+<summary><span data-i18n="home.tour.engine.name">Gaz motoru</span></summary>
+<p data-i18n="home.tour.engine.desc">Biyogazı elektriğe çeviren endüstriyel motor. Markası projeye göre seçilir.</p>
+<p class="tour-spec" data-i18n="home.tour.engine.spec">1,2 MW · elektriksel verim >%42 · Jenbacher, MWM veya Caterpillar</p>
+</details>
+<details name="tour-chp" data-equip="heatrec" data-photo="/images/equipment/engine-room-heat-recovery.webp" data-srcset="/images/equipment/engine-room-heat-recovery-800w.webp 800w, /images/equipment/engine-room-heat-recovery-1200w.webp 1200w, /images/equipment/engine-room-heat-recovery.webp 1350w">
+<summary><span data-i18n="home.tour.heatrec.name">Egzoz ısı geri kazanımı</span></summary>
+<p data-i18n="home.tour.heatrec.desc">Sıcak egzoz gazındaki enerjiyi geri kazanır ve reaktörün ısıtma devresine verir.</p>
+<p class="tour-spec" data-i18n="home.tour.heatrec.spec">Yaklaşık 85 °C su çıkışı · otomatik bypass</p>
+</details>
+<a class="tour-link" href="/hizmetler/gaz-aritma-biyometan.html" data-i18n="home.tour.link">Ayrıntılı bilgi</a>
+</div>
+</div>
+<div class="tour-panel" role="tabpanel" id="tour-scada" aria-labelledby="tour-tab-scada">
+<div class="tour-photo"><img data-img-key="home_tour_scada" src="/images/equipment/scada-room.webp" width="1199" height="1800" alt="Kontrol odası" loading="lazy" decoding="async"></div>
+<div class="tour-body">
+<h3 data-i18n="home.tour.scada.title">Kontrol odası</h3>
+<p class="tour-desc" data-i18n="home.tour.scada.desc">Tesisin otomasyon, ölçüm ve güvenlik verilerinin anlık izlendiği SCADA merkezi.</p>
+<details name="tour-scada" data-equip="analyzer" data-photo="/images/equipment/scada-gas-analyzer.webp">
+<summary><span data-i18n="home.tour.analyzer.name">Biyogaz analizörü</span></summary>
+<p data-i18n="home.tour.analyzer.desc">Üretilen gazın kalitesini sürekli ölçer, yüksek H₂S değerinde alarm verir.</p>
+<p class="tour-spec" data-i18n="home.tour.analyzer.spec">CH₄ · CO₂ · O₂ · H₂S</p>
+</details>
+<details name="tour-scada" data-equip="plc" data-photo="/images/equipment/scada-plc-panel.webp">
+<summary><span data-i18n="home.tour.plc.name">PLC panosu</span></summary>
+<p data-i18n="home.tour.plc.desc">Tesisteki motor, valf ve sensörleri yöneten ana kumanda panosu.</p>
+<p class="tour-spec" data-i18n="home.tour.plc.spec">Uzaktan izleme · yedekli güç kaynağı · alarm ve olay kaydı</p>
+</details>
+<a class="tour-link" href="/ionaflux.html" data-i18n="home.tour.link">Ayrıntılı bilgi</a>
+</div>
 </div>
 </section>
 
@@ -224,62 +324,11 @@
 <p class="font-label-caps text-label-caps text-[var(--text-muted)] leading-loose" data-i18n="home.about.caption">Çürütücü, akış hatları ve kontrol birimleri. Tesis tasarımını birbiriyle çalışan sistemler olarak ele alıyoruz.</p>
 </div>
 </div>
-</section>
-
-<section class="relative bg-white border-t border-slate-200 fade-in-section" id="services-exhibit">
-<div class="max-w-[1400px] mx-auto px-safe-margin-mobile md:px-safe-margin-desktop pt-20 md:pt-28 pb-12 md:pb-16">
-<div class="flex items-end justify-between gap-6 fade-in-element">
-<h2 class="text-4xl lg:text-6xl font-bold tracking-tighter text-black" data-i18n="home.catalog.title">Tesisin her adımı, birlikte.</h2>
-<span class="hidden md:block text-[10px] font-mono uppercase tracking-widest text-black/40" data-i18n="home.catalog.index">04 / KATALOG</span>
+<div class="about-points fade-in-element">
+<a href="/hizmetler/anahtar-teslim-epc.html"><strong data-i18n="home.hero.metric1_value">Fizibiliteden devreye almaya</strong><span data-i18n="home.hero.metric1_label">Tek sözleşme, tek muhatap</span></a>
+<a href="/hizmetler/anahtar-teslim-epc.html"><strong data-i18n="home.hero.metric2_value">Anahtar teslim (EPC)</strong><span data-i18n="home.hero.metric2_label">Tasarım, imalat, montaj ve otomasyon</span></a>
+<a href="/ionaflux.html"><strong data-i18n="home.hero.metric3_value">Teslimden sonra da</strong><span data-i18n="home.hero.metric3_label">IonaFlux ile tesis takibi ve teknik destek</span></a>
 </div>
-</div>
-<!-- Dört panel: editorial-sections.css bu bölümü `service-panel-1..4` için
-     yazılmış yapışkan (sticky) bir kart destesi olarak kurguluyor — her kart
-     bir öncekinin üstüne biniyor, ikincisi koyu inversiyon. Kart sayısı
-     değişirse o CSS'teki --stack-index listesi de gözden geçirilmeli.
-     Kartlar tesisin dört ana aşamasını özetliyor ve hepsi Hizmetler
-     sayfasındaki gerçek bölümlere gidiyor; metinler oradaki çözüm
-     kataloğundan türetildi, yeni iddia yazılmadı. -->
-<a class="services-exhibit-row group service-panel-1 grid grid-cols-1 lg:grid-cols-12 min-h-[50vh] border-t border-b border-slate-200" href="/hizmetler/anahtar-teslim-epc.html">
-<div class="relative overflow-hidden lg:col-span-7">
-<img data-img-key="home_catalog_1" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" src="/images/field/reactor-installation.webp" srcset="/images/field/reactor-installation-800w.webp 800w, /images/field/reactor-installation-1200w.webp 1200w, /images/field/reactor-installation.webp 1800w" sizes="auto, 100vw" alt="Sahada reaktör montajı ve tesis yerleşimi" loading="lazy" decoding="async">
-</div>
-<div class="lg:col-span-5 flex flex-col justify-center p-8 lg:p-16">
-<span class="block text-5xl lg:text-6xl font-bold tracking-tight text-[#247335] mb-4">01</span>
-<h3 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-black" data-i18n="home.catalog.item1_title">Mühendislik İş Akışı</h3>
-<p class="text-base lg:text-lg text-black/60 leading-relaxed max-w-md" data-i18n="home.catalog.item1_desc">Fizibiliteden devreye almaya, uçtan uca proje yönetimi.</p><dl class="service-specs"><div><dt data-i18n="home.catalog.scope_label">Kapsam</dt><dd data-i18n="home.catalog.item1_scope">Fizibilite → devreye alma</dd></div><div><dt data-i18n="home.catalog.discipline_label">Disiplin</dt><dd data-i18n="home.catalog.item1_discipline">Proses mühendisliği</dd></div></dl><span class="service-arrow" aria-hidden="true">↗</span>
-</div>
-</a>
-<a class="services-exhibit-row group service-panel-2 grid grid-cols-1 lg:grid-cols-12 min-h-[50vh] border-b border-slate-200" href="/hizmetler/biyogaz-tesisi-tasarimi.html">
-<div class="relative overflow-hidden lg:col-span-7">
-<img data-img-key="home_catalog_2" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" src="/images/field/digester-interior.webp" srcset="/images/field/digester-interior-800w.webp 800w, /images/field/digester-interior-1200w.webp 1200w, /images/field/digester-interior.webp 1800w" sizes="auto, 100vw" alt="Çürütücünün iç yüzeyi ve karıştırma düzeni" loading="lazy" decoding="async">
-</div>
-<div class="lg:col-span-5 flex flex-col justify-center p-8 lg:p-16">
-<span class="block text-5xl lg:text-6xl font-bold tracking-tight text-[#b9dac5] mb-4">02</span>
-<h3 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6" data-i18n="home.catalog.item2_title">Çürütme ve Karıştırma</h3>
-<p class="text-base lg:text-lg leading-relaxed max-w-md" data-i18n="home.catalog.item2_desc">Besleme profiline göre boyutlandırılan çürütücü ve substratı homojen tutan karıştırma düzeni.</p><dl class="service-specs"><div><dt data-i18n="home.catalog.scope_label">Kapsam</dt><dd data-i18n="home.catalog.item2_scope">Çürütücü + karıştırma</dd></div><div><dt data-i18n="home.catalog.discipline_label">Disiplin</dt><dd data-i18n="home.catalog.item2_discipline">Anaerobik proses</dd></div></dl><span class="service-arrow" aria-hidden="true">↗</span>
-</div>
-</a>
-<a class="services-exhibit-row group service-panel-3 grid grid-cols-1 lg:grid-cols-12 min-h-[50vh] border-b border-slate-200" href="/hizmetler/biyogaz-tesisi-tasarimi.html">
-<div class="relative overflow-hidden lg:col-span-7">
-<img data-img-key="home_catalog_3" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" src="/images/equipment/pump-room.webp" srcset="/images/equipment/pump-room-800w.webp 800w, /images/equipment/pump-room-1200w.webp 1200w, /images/equipment/pump-room.webp 1350w" sizes="auto, 100vw" alt="Merkezi pompa istasyonunda pompa ve kontrol birimleri" loading="lazy" decoding="async">
-</div>
-<div class="lg:col-span-5 flex flex-col justify-center p-8 lg:p-16">
-<span class="block text-5xl lg:text-6xl font-bold tracking-tight text-[#247335] mb-4">03</span>
-<h3 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-black" data-i18n="home.catalog.item3_title">Pompalama ve Transfer</h3>
-<p class="text-base lg:text-lg text-black/60 leading-relaxed max-w-md" data-i18n="home.catalog.item3_desc">Tüm pompa ve kontrol birimlerini tek merkezde toplayan istasyon, yerçekimiyle çalışan taşma hatlarıyla birlikte.</p><dl class="service-specs"><div><dt data-i18n="home.catalog.scope_label">Kapsam</dt><dd data-i18n="home.catalog.item3_scope">Pompa istasyonu + taşma hatları</dd></div><div><dt data-i18n="home.catalog.discipline_label">Disiplin</dt><dd data-i18n="home.catalog.item3_discipline">Akışkan mekaniği</dd></div></dl><span class="service-arrow" aria-hidden="true">↗</span>
-</div>
-</a>
-<a class="services-exhibit-row group service-panel-4 grid grid-cols-1 lg:grid-cols-12 min-h-[50vh] border-b border-slate-200" href="/hizmetler/gaz-aritma-biyometan.html">
-<div class="relative overflow-hidden lg:col-span-7">
-<img data-img-key="home_catalog_4" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" src="/images/equipment/engine-room.webp" srcset="/images/equipment/engine-room-800w.webp 800w, /images/equipment/engine-room-1200w.webp 1200w, /images/equipment/engine-room.webp 1800w" sizes="auto, 100vw" alt="Kojenerasyon motor odası ve enerji üretim hattı" loading="lazy" decoding="async">
-</div>
-<div class="lg:col-span-5 flex flex-col justify-center p-8 lg:p-16">
-<span class="block text-5xl lg:text-6xl font-bold tracking-tight text-[#247335] mb-4">04</span>
-<h3 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-black" data-i18n="home.catalog.item4_title">Gaz Hattı ve Enerji</h3>
-<p class="text-base lg:text-lg text-black/60 leading-relaxed max-w-md" data-i18n="home.catalog.item4_desc">Gazın tutulması, nemden ve H₂S'ten arındırılması, kojenerasyonda elektrik ve ısıya çevrilmesi.</p><dl class="service-specs"><div><dt data-i18n="home.catalog.scope_label">Kapsam</dt><dd data-i18n="home.catalog.item4_scope">Gaz tutucu → kojenerasyon</dd></div><div><dt data-i18n="home.catalog.discipline_label">Disiplin</dt><dd data-i18n="home.catalog.item4_discipline">Enerji sistemleri</dd></div></dl><span class="service-arrow" aria-hidden="true">↗</span>
-</div>
-</a>
 </section>
 
 <section class="relative bg-white px-safe-margin-mobile md:px-safe-margin-desktop py-20 md:py-28 border-t border-slate-200 fade-in-section" id="data-wall">
@@ -577,7 +626,6 @@
 </footer>
 
 <script type="module" src="/src/pages/main-anasayfa.js"></script>
-<script type="module" src="/src/components/DigitalTwin/mount.jsx"></script>
 <script>(function(){if((document.documentElement.lang||"tr").slice(0,2)==="tr")return;document.querySelectorAll("[data-src-en]").forEach(function(e){e.setAttribute("src",e.getAttribute("data-src-en"));if(e.getAttribute("data-poster-en"))e.setAttribute("poster",e.getAttribute("data-poster-en"));});})();</script>
 </body></html>
 

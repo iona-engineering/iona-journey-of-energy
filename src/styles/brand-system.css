@@ -14,47 +14,10 @@
 .iona-brand :is(a,button,input,textarea):focus-visible { outline:2px solid #247335; outline-offset:4px; }
 .iona-brand [class*='text-[#247335]'], .iona-brand .text-brand { color:var(--ib-green); }
 /* Full-width model. Measured viewport budget remains owned by heroViewport.js. */
-.iona-brand #hero { padding-top:7rem; background:#fff; color:var(--ib-ink); }
-.iona-brand #hero .hero-grid { display:flex; flex-direction:column; align-items:stretch; max-width:1800px; min-height:0; }
-.iona-brand #hero .hero-copy { display:grid; grid-template-columns:1.15fr .85fr; grid-template-areas:'kicker kicker' 'title description' 'title action'; gap:.6rem 4rem; padding:1rem 0 0; align-items:start; }
-.iona-brand #hero .hero-kicker { grid-area:kicker; margin:0 0 .5rem; letter-spacing:.07em; font-size:.65rem; color:#52715b; }
-.iona-brand #hero .hero-kicker::before { display:block; width:10px; height:10px; background:var(--ib-green); }
-.iona-brand #hero .hero-editorial-title { grid-area:title; font-family:Fustat,Arial,sans-serif; font-size:clamp(2.4rem,3.6vw,4rem); font-weight:600; line-height:1.08; letter-spacing:-.04em; max-width:19ch; margin:0; }
-.iona-brand #hero .hero-editorial-sub { grid-area:description; max-width:48ch; margin:0; font-size:.95rem; line-height:1.7; color:#5b685f; }
-.iona-brand #hero .hero-editorial-cta { grid-area:action; justify-self:start; border:0; border-radius:999px; padding:10px 20px; gap:2rem; background:var(--ib-green); color:#fff; font-size:.8rem; }
-.iona-brand #hero .hero-model-column { margin:0 calc(-1 * var(--editorial-gutter)); padding:0; width:auto; }
-.iona-brand #hero #iona-digital-twin-root { min-height:0; }
-.iona-brand #hero .twin-viewport { height:clamp(440px,65svh,800px); }
-.iona-brand #hero .hero-model-caption { margin-inline:var(--editorial-gutter); padding-block:.55rem; border:0; color:#627268; }
-.iona-brand #hero .twin-structure-nav { margin-inline:var(--editorial-gutter); background:#f1f4ee; padding:6px; border:1px solid #dde6dc; border-radius:24px; gap:4px; justify-content:center; }
-.iona-brand .twin-structure-nav button { padding:10px 16px; min-height:44px; color:#405446; background:#fff; border:1px solid #e2e8df; border-radius:999px; font-size:.8rem; font-weight:500; transition:background .2s,color .2s; }
-.iona-brand .twin-structure-nav button:hover { background:#e5f0e2; }
-.iona-brand .twin-structure-nav button[aria-pressed=true] { background:#247335; border-color:#247335; color:#fff; }
-.iona-brand #hero.is-inspecting .hero-copy { display:none; }
-.iona-brand #hero .twin-surface.is-inspecting { padding-inline:var(--editorial-gutter); grid-template-columns:minmax(0,1fr) minmax(320px,410px); gap:24px; }
-.iona-brand .twin-detail { background:#f1f4ee; border:1px solid #dce5d8; border-radius:28px; padding:24px; max-height:72svh; margin:0; gap:20px; }
-.iona-brand .twin-detail h2 { font-size:1.7rem; font-weight:600; color:#202e25; }
-.iona-brand .twin-detail :is(img,video) { border-radius:18px; height:170px; }
-.iona-brand .twin-detail p { font-size:.9rem; line-height:1.7; }
-.iona-brand .twin-subcomponent { background:#fff; border:1px solid #dce5d8; border-radius:16px; padding:14px 16px; }
-.iona-brand .twin-subcomponent:hover { padding-left:16px; border-color:#247335; }
-.iona-brand .twin-subcomponent .font-bold { font-weight:500; }
-.iona-brand .hero-metrics { background:#fff; border:0; border-top:1px solid #dce4dc; box-shadow:none; }
-.iona-brand .hero-metric { display:block; background:#fff; padding:16px 24px; box-shadow:none; }
-.iona-brand .hero-metric > span,.iona-brand .hero-metric::after { display:none; }
-.iona-brand .hero-metric strong { color:#202e25; font-size:1.8rem; text-shadow:none; font-weight:600; }
 /* Connected forms frame content; photographic sections stay spacious. */
 .iona-brand #about-teaser .engineering-panel { background:#f3f6ef; border:0; border-radius:110px 28px 28px 28px; padding:3rem 2rem 2rem; box-shadow:none; }
 .iona-brand .engineering-drawing { color:#247335; }
 .iona-brand #about-teaser .engineering-panel p { text-transform:none; letter-spacing:0; font-weight:400; font-size:.9rem; line-height:1.7; }
-.iona-brand .services-exhibit-row { position:relative; top:auto; min-height:0; border:0; margin-bottom:24px; border-radius:28px; overflow:hidden; background:#f1f4ee; color:#202e25; }
-.iona-brand .services-exhibit-row > div:first-child { min-height:320px; }
-.iona-brand .services-exhibit-row > div:last-child { background:#f1f4ee; padding:clamp(2rem,4vw,4rem); }
-.iona-brand .services-exhibit-row :is(h3,p,dd) { color:#202e25; }
-.iona-brand .services-exhibit-row h3 { font-size:clamp(1.8rem,3vw,3rem); letter-spacing:-.035em; }
-.iona-brand .services-exhibit-row > div:last-child > span:first-child { font-size:.85rem; color:#247335; margin-bottom:1.5rem; }
-.iona-brand .service-specs { border-color:#dce4dc; }
-.iona-brand .service-specs dt { color:#617168; }
 .iona-brand #why-choose-us .accordion-item { background:#f1f4ee; border:1px solid #e0e7dc; border-radius:20px; margin-bottom:12px; box-shadow:none; }
 .iona-brand #why-choose-us .accordion-item.is-active { background:#edf4e9; border-color:#a8c99e; box-shadow:none; }
 .iona-brand .editorial-bento { gap:20px; background:transparent; border:0; }
@@ -113,31 +76,14 @@
 .iona-brand .iona-ap-cta { border:0; border-radius:999px; background:#247335; color:#fff; }
 .iona-brand .iona-ap-cta:hover { background:#116a2a; }
 .iona-brand .iona-ap-dot[aria-pressed=true] { color:#247335; border-color:#247335; background:#edf3e8; border-radius:12px; }
-@media(min-width:1024px) and (min-height:700px) {
- .iona-brand #hero { padding-top:6rem; }
- .iona-brand #hero .hero-copy { padding-top:.5rem; }
- .iona-brand #hero .twin-viewport { height:var(--plant-viewport-height,46svh); }
- .iona-brand #hero .hero-metric { padding-block:10px; }
- .iona-brand #hero .hero-metric strong { font-size:1.6rem; }
- .iona-brand #hero.is-inspecting .twin-viewport { height:70svh; }
-}
 @media(max-width:1023px) { .iona-brand .desktop-nav-link { padding-inline:7px; } }
 /* Matches editorial.css's 879px card breakpoint — split out of the 1023px
    block above, which only needed to keep the nav-link padding there. */
-@media(max-width:879px) { .iona-brand #hero .twin-surface.is-inspecting { grid-template-columns:1fr; } .iona-brand .twin-detail { max-height:none; } }
 @media(max-width:760px) {
- .iona-brand #hero .hero-copy { grid-template-columns:1fr; grid-template-areas:'kicker' 'title' 'description' 'action'; gap:1rem; }
- .iona-brand #hero .hero-editorial-title { font-size:clamp(2.3rem,8.5vw,3.5rem); }
- .iona-brand #hero .twin-viewport { height:clamp(360px,95vw,580px); }
- .iona-brand .hero-metric { padding:14px 10px; }
- .iona-brand #hero .twin-structure-nav { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; border-radius:18px; }
- .iona-brand .twin-structure-nav button { flex-shrink:0; }
  .iona-brand #ionaflux-teaser,.iona-brand.flux-editorial #flux-live { margin-inline:8px; border-radius:28px; }
- .iona-brand .services-exhibit-row > div:first-child { min-height:240px; }
 }
 /* Shared legacy tokens now resolve to the connected identity. */
 .iona-brand { --brand-orange:#247335; --iona-amber:#247335; --iona-orange:#247335; --iona-paper:#f1f4ee; --section-alt:#f1f4ee; --bg:#fff; --text:#202e25; --text-muted:#5b685f; --border-green:#dce4dc; }
-.iona-brand .hero-metric:nth-child(2) strong { color:#202e25; }
 .iona-brand .engineering-panel .engineering-drawing { color:#247335; }
 .iona-brand #about-teaser .engineering-panel p { color:#52634f; border-color:#dce4dc; }
 .iona-brand .about-principle:nth-child(2),.iona-brand .about-principle:nth-child(3) { background:#f1f4ee; }
@@ -160,7 +106,7 @@
 .iona-brand .iona-ap-close:hover,.iona-brand .iona-ap-arrow:hover { background:#edf3e8; border-color:#247335; }
 .iona-brand .iona-ap-card :focus-visible { outline-color:#247335; }
 @media(max-width:760px) { .iona-brand #industries-track { grid-template-columns:1fr; gap:16px; } .iona-brand #industries-track .horizontal-gallery-panel { height:450px; padding:24px; } }
-@media(prefers-reduced-motion:reduce) { .iona-brand [data-announcement-card],.iona-brand .twin-structure-nav button { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .iona-brand [data-announcement-card] { transition:none; } }
 /* Long sector descriptions flow below photographs instead of fighting an overlay. */
 .iona-brand #industries-track .horizontal-gallery-panel { display:flex; flex-direction:column; align-items:stretch; height:auto; padding:0; background:#f1f4ee; }
 /* The photo takes the slack: grid rows stretch every panel to the tallest in
@@ -330,26 +276,6 @@
 .iona-brand .company-field-panorama img { display:block; width:100%; height:clamp(300px,40vw,560px); object-fit:cover; object-position:50% 52%; }
 .iona-brand #mobile-nav [data-i18n='nav.cta'] { flex-shrink:0; white-space:nowrap; }
 .iona-brand #mobile-nav > .hidden { min-width:0; }
-.iona-brand .twin-tour-start { position:absolute; top:12px; right:var(--editorial-gutter); z-index:5; padding:12px 18px; background:#faf0cb; border:1px solid #e5c765; border-radius:999px; color:#202e25; font-size:13px; font-weight:600; display:flex; gap:20px; align-items:center; min-height:44px; }
-.iona-brand .twin-tour-start:disabled { opacity:.5; cursor:wait; }
-.iona-brand .twin-tour { align-self:start; padding:26px; background:#f5f7f0; border:1px solid #dce4d5; border-radius:28px; color:#202e25; }
-.iona-brand .twin-tour-top,.iona-brand .twin-tour-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-.iona-brand .twin-tour-top { font-size:13px; font-weight:600; }
-.iona-brand .twin-tour-top button { width:44px; height:44px; border-radius:50%; background:#fff; font-size:24px; }
-.iona-brand .twin-tour-steps { display:flex; gap:10px; margin:20px 0 28px; }
-.iona-brand .twin-tour-steps button { width:44px; height:44px; border-radius:50%; background:#fff; border:1px solid #ceddc8; }
-.iona-brand .twin-tour-steps button[aria-current='step'] { background:#b9dac5; border-color:#b9dac5; color:#202e25; }
-.iona-brand .twin-tour h2 { font-size:28px; margin:8px 0 16px; }
-.iona-brand .twin-tour p { font-size:14px; line-height:1.8; color:#52634f; }
-.iona-brand .twin-tour-count { font-size:12px; color:#52634f; }
-.iona-brand .twin-tour dl { margin:24px 0; padding:18px; border-radius:16px; background:#fff; }
-.iona-brand .twin-tour dt { font-size:11px; color:#52634f; margin-bottom:8px; }
-.iona-brand .twin-tour dd { font-size:15px; font-weight:600; }
-.iona-brand .twin-tour .twin-tour-note { font-size:12px; margin-bottom:24px; }
-.iona-brand .twin-tour-actions button { min-height:44px; padding:10px 16px; border-radius:999px; background:#247335; color:#fff; font-size:12px; }
-.iona-brand .twin-tour-actions button:first-child { background:#fff; color:#202e25; }
-.iona-brand .twin-tour-actions button:disabled { opacity:.4; cursor:not-allowed; }
-@media(max-width:1023px) { .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) { display:flex; flex-direction:column; } .iona-brand .twin-tour { align-self:stretch; } .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-viewport { height:clamp(300px,55svh,480px); } }
 @media(min-width:768px) and (max-width:1100px) { .iona-brand .desktop-nav-link { padding-inline:6px; font-size:12px; } .iona-brand #mobile-nav [data-i18n='nav.cta'] { padding-inline:16px; } }
 .iona-brand #iona-quote-modal { backdrop-filter:blur(6px); }
 .iona-brand #iona-quote-modal > div { border:1px solid #e1e6d5; border-top:5px solid #b9dac5; }
@@ -363,24 +289,7 @@
 .iona-brand #solutions > .process-accent { width:55%; height:350px; opacity:.38; }
 .iona-brand #partners > .process-accent { width:45%; height:360px; opacity:.5; }
 @media(max-width:700px) { .iona-brand #iona-quote-modal { padding:12px !important; } .iona-brand #iona-quote-modal > div { max-height:92dvh !important; } .iona-brand #about-teaser > .process-accent,.iona-brand #biogaz-hesaplayici > .process-accent { width:240px; height:220px; opacity:.18; } }
-.iona-brand .twin-cutaway-toggle { position:absolute; top:12px; left:var(--editorial-gutter); z-index:5; min-height:44px; padding:12px 18px; border:1px solid #b7ccb1; background:#f2f7ec; border-radius:999px; color:#202e25; font-size:13px; font-weight:600; }
-.iona-brand .twin-cutaway-toggle[aria-pressed=true] { background:#247335; color:#fff; }
-.iona-brand .twin-cutaway-toggle:disabled { opacity:.5; }
-.iona-brand .twin-cutaway-legend { position:absolute; bottom:12px; left:20px; z-index:4; display:flex; gap:12px; flex-wrap:wrap; max-width:calc(100% - 40px); padding:10px 14px; background:#fffffff2; border:1px solid #dce4d5; border-radius:14px; font-size:12px; color:#536335; pointer-events:none; }
-.iona-brand .twin-cutaway-legend span:nth-child(2) { color:#805c0c; }
-.iona-brand .twin-cutaway-legend small { width:100%; color:#52634f; }
-@media(max-width:600px) { .iona-brand .twin-cutaway-toggle,.iona-brand .twin-tour-start { font-size:11px; padding:10px 12px; } .iona-brand .twin-tour-start { gap:5px; } }
 /* Equipment inspection never resizes the WebGL drawing buffer. */
-.iona-brand #hero.is-inspecting .hero-copy { display:grid; }
-.iona-brand #hero .twin-surface,
-.iona-brand #hero .twin-surface.is-inspecting,
-.iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) {
- display:block; padding-inline:0; gap:0; transition:none;
-}
-.iona-brand #hero .twin-detail,.iona-brand #hero .twin-tour {
- margin:20px var(--editorial-gutter) 0; width:auto; min-width:0;
- max-height:none; overflow:visible; animation:twin-detail-enter .28s ease-out;
-}
 
 /* ── Inspection choreography ─────────────────────────────────────────────────
    Selecting a structure: the hero copy leaves to the left, the info card
@@ -396,14 +305,6 @@
    transforms; `inert` is what takes it out of the tab order
    (main-anasayfa.js). Transform and opacity only: both composite on the GPU
    and never touch layout, so the 3D scene keeps the whole main thread. */
-.iona-brand #hero .hero-copy {
- opacity:1; transform:none;
- /* Apple's standard decelerate curve — fast commit, long settle, no bounce. */
- transition:opacity .32s ease, transform .55s cubic-bezier(.22, 1, .36, 1);
-}
-.iona-brand #hero.is-inspecting .hero-copy {
- opacity:0; transform:translateX(-50px); pointer-events:none;
-}
 @media(min-width:880px) {
  /* Inspection keeps the two-column grid instead of collapsing to one: a column
     that collapses cannot be slid out of, and collapsing it resizes the canvas.
@@ -416,29 +317,6 @@
     The process tour is the same kind of panel and gets the same treatment:
     left in normal flow it stacked *under* a viewport already sized to fill the
     screen, so opening the tour pushed its own content below the fold. */
- .iona-brand #hero .twin-surface.is-inspecting { position:relative; }
- .iona-brand #hero.is-inspecting :is(.twin-detail,.twin-tour) {
-  position:absolute; top:0; right:var(--editorial-gutter); z-index:5;
-  width:min(410px, 38%); margin:0;
-  max-height:calc(100% - 2rem); overflow-y:auto; overscroll-behavior:contain;
-  animation:twin-detail-slide-in .5s cubic-bezier(.22, 1, .36, 1);
- }
-}
-.iona-brand #hero.is-inspecting .twin-viewport { height:clamp(440px,65svh,800px); }
-@media(min-width:1024px) and (min-height:700px) {
- .iona-brand #hero.is-inspecting .twin-viewport { height:var(--plant-viewport-height,46svh); }
-}
-@media(min-width:1024px) {
- .iona-brand #hero .twin-detail > div:nth-child(2) { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:20px 32px; }
- .iona-brand #hero .twin-detail > div:nth-child(2) > h2 { grid-column:1 / -1; }
- .iona-brand #hero .twin-detail img { height:220px; }
-}
-@media(max-width:1023px) {
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-viewport { height:clamp(440px,65svh,800px); }
-}
-@media(max-width:760px) {
- .iona-brand #hero.is-inspecting .twin-viewport,
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-viewport { height:clamp(360px,95vw,580px); }
 }
 @keyframes twin-detail-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 /* Stacked (narrow) keeps the upward enter above; overlaid (wide) comes in from
@@ -447,54 +325,15 @@
  from { opacity:0; transform:translateX(44px); }
  to { opacity:1; transform:none; }
 }
-@media(prefers-reduced-motion:reduce) {
- .iona-brand #hero .twin-detail,.iona-brand #hero .twin-tour { animation:none; }
- .iona-brand #hero .hero-copy { transition:none; }
-}
 
 /* An oversized introduction on the left, the live plant on the right. */
-.iona-brand #hero .hero-grid {
- display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
- align-items:center; column-gap:clamp(1.75rem,3.4vw,4rem);
-}
-.iona-brand #hero .hero-copy {
- grid-template-columns:minmax(0,1fr); grid-template-areas:'kicker' 'title' 'description';
- justify-items:start; text-align:left; gap:14px; padding:0;
-}
-.iona-brand #hero .hero-kicker { justify-content:flex-start; margin:0; }
-.iona-brand #hero .hero-editorial-title {
- max-width:13ch; font-size:clamp(2.6rem,5.2vw,5.6rem); line-height:1.02;
- letter-spacing:-.05em; margin:0;
-}
-.iona-brand #hero .hero-editorial-sub { max-width:44ch; margin:0; text-wrap:balance; }
 /* The model keeps its full-bleed edge on the right only. */
-.iona-brand #hero .hero-model-column { margin:0 calc(-1 * var(--editorial-gutter)) 0 0; }
-.iona-brand #hero .hero-model-caption,
-.iona-brand #hero .twin-structure-nav { margin-left:0; margin-right:var(--editorial-gutter); }
 /* Equipment inspection takes the whole width back — but only where the card
    stacks underneath. At 880px and up the card overlays the model instead, and
    the grid deliberately holds both columns so the copy has somewhere to slide
    out to and the canvas is never resized (see the inspection choreography
    block above). Scoped to max-width here rather than overridden later, because
    these two rules and that block are the same decision written twice. */
-@media(max-width:879px) {
- .iona-brand #hero.is-inspecting .hero-grid { grid-template-columns:minmax(0,1fr); }
- .iona-brand #hero.is-inspecting .hero-model-column { margin-inline:calc(-1 * var(--editorial-gutter)); }
-}
-.iona-brand #hero.is-inspecting .hero-model-caption,
-.iona-brand #hero.is-inspecting .twin-structure-nav { margin-inline:var(--editorial-gutter); }
-@media(max-width:1023px) {
- .iona-brand #hero .hero-grid { grid-template-columns:minmax(0,1fr); row-gap:1.5rem; }
- .iona-brand #hero .hero-model-column { margin-inline:calc(-1 * var(--editorial-gutter)); }
- .iona-brand #hero .hero-model-caption,
- .iona-brand #hero .twin-structure-nav { margin-inline:var(--editorial-gutter); }
-}
-@media(max-width:760px) {
- .iona-brand #hero .hero-copy { gap:14px; }
- .iona-brand #hero .hero-editorial-title { font-size:clamp(2.15rem,8.8vw,3.5rem); max-width:16ch; }
- .iona-brand #hero .hero-kicker { font-size:.56rem; letter-spacing:.035em; }
- .iona-brand #hero .hero-editorial-sub { font-size:.875rem; line-height:1.6; max-width:none; }
-}
 
 /* The stacked process tour is one screen: plant on top, card scrolling beneath it.
    Splitting a fixed height beats stacking two intrinsic heights, which overflowed.
@@ -502,26 +341,7 @@
    viewport instead of stacking under it — so there is no band left in between
    where it stacks without a height budget and falls off the bottom again. */
 @media(max-width:879px) {
- .iona-brand #hero:has(.twin-tour) .hero-copy { display:none; }
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) {
-  display:flex; flex-direction:column; height:calc(100svh - 7rem);
- }
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) > .min-w-0 {
-  display:flex; flex-direction:column; flex:0 0 42%; min-height:0;
- }
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-viewport {
-  height:auto; flex:1 1 auto; min-height:0;
- }
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-structure-nav { display:none; }
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-tour {
-  flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
-  margin:10px var(--editorial-gutter) 0; padding:16px; animation:none;
- }
  /* Tighter rhythm so a step reads without scrolling in the common case. */
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-tour h2 { font-size:20px; margin:6px 0 10px; }
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-tour-steps { margin:14px 0 16px; gap:8px; }
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-tour dl { margin:14px 0; padding:12px; }
- .iona-brand #hero .twin-surface.is-inspecting:has(.twin-tour) .twin-tour .twin-tour-note { margin-bottom:14px; }
 }
 
 /* ── Hero atmosphere: engineering grid + one brand glow behind the plant ─────
@@ -531,21 +351,9 @@
    Tree order decides which of the two wins — the grid is written first, so the
    orb paints over it. #hero is deliberately fixed-white (see the Phase 87 note
    in base.css), so these are light-only values with no dark-theme pair. */
-.iona-brand #hero { position:relative; isolation:isolate; }
 
 /* Layer 1 — drafting paper: a 24px dot field over a 120px major grid, masked
    to fade out before it reaches the metrics row and the next section. */
-.iona-brand #hero::before {
- content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
- background-image:
-  radial-gradient(circle at center, rgba(25,51,34,.085) 1px, transparent 1.5px),
-  linear-gradient(to right, rgba(25,51,34,.05) 1px, transparent 1px),
-  linear-gradient(to bottom, rgba(25,51,34,.05) 1px, transparent 1px);
- background-size:24px 24px, 120px 120px, 120px 120px;
- background-position:center top;
- -webkit-mask-image:radial-gradient(120% 90% at 50% 6%, #000 38%, transparent 100%);
- mask-image:radial-gradient(120% 90% at 50% 6%, #000 38%, transparent 100%);
-}
 
 /* Layer 2 — the air the plant sits in: the brand glow plus aerial depth.
 
@@ -559,15 +367,6 @@
    The glow blobs are positioned in hero coordinates now: the model column is
    the right ~56%, so its centre is near x=72%. Move all four `at` values
    together if the plant is ever reframed. */
-.iona-brand #hero::after {
- /* Phase 101: retired. The glow blobs and aerial gradient made sense on a
-    coloured model; the white maquette instead gets the left-to-right paper->
-    grey backdrop, which lives on #hero's own background (bottom of this file)
-    so the drafting dots on ::before stay on top of it. A blend mode here would
-    have kept the dots too, but it makes Chromium drop the WebGL canvas from
-    the composite. */
- display:none;
-}
 
 /* Barely-there drift keeps the glow from reading as a printed gradient. */
 @keyframes iona-hero-glow-drift {
@@ -575,17 +374,11 @@
  to { transform:translate3d(1.2%, -.8%, 0) scale(1.04); }
 }
 
-@media(prefers-reduced-motion:reduce) {
- .iona-brand #hero::after { animation:none; }
-}
-
 /* The strip under the model — structure pills + the "IONA / TESİS ANATOMİSİ"
    meta line — is off. `display:none` rather than deleting the markup, so it is
    one line to bring back, and so the pills leave the accessibility tree
    instead of lingering as invisible tab stops. Structures are still selectable
    by clicking them in the model, and the process tour button is unaffected. */
-.iona-brand #hero .twin-structure-nav,
-.iona-brand #hero .hero-model-caption { display:none; }
 
 /* Phase 98's radial grey pool under the model was replaced in Phase 101 by
    the left-to-right backdrop on #hero::after above. */
@@ -598,16 +391,6 @@
    copy has slid out, the card holds the right) and the grey slides over with
    it. background-position animates, so the hand-off is one smooth glide. On
    #hero itself (not a pseudo-element) so #hero::before's dot grid paints over it. */
-.iona-brand #hero {
- background-image:linear-gradient(to right,
-  #ffffff 0%, #ffffff 15%, #f0f1f0 21%, #dfe1e0 28%, #d1d4d3 36%, #c9ccca 45%,
-  #c9ccca 55%, #d1d4d3 64%, #dfe1e0 72%, #f0f1f0 79%, #ffffff 85%, #ffffff 100%);
- background-size:200% 100%;
- background-position:0% 0;
- transition:background-position .75s cubic-bezier(.22, 1, .36, 1);
-}
-.iona-brand #hero.is-inspecting { background-position:100% 0; }
-@media(prefers-reduced-motion:reduce) { .iona-brand #hero { transition:none; } }
 
 /* Phase 105: the plant's canvas spans the WHOLE hero on desktop — copy and
    model share grid row 1, the copy in column 1 above (z-index 2), the model
@@ -615,13 +398,6 @@
    GltfTwinScene's Rig (copyOcclusion), so nothing here changes the canvas size
    between overview and inspection. The copy is pointer-transparent except for
    its links so orbiting works across the entire hero. */
-@media(min-width:1024px) {
- .iona-brand #hero .hero-grid { row-gap:0; }
- .iona-brand #hero .hero-copy { grid-column:1; grid-row:1; position:relative; z-index:2; pointer-events:none; }
- .iona-brand #hero .hero-copy :is(a,button) { pointer-events:auto; }
- .iona-brand #hero .hero-model-column,
- .iona-brand #hero.is-inspecting .hero-model-column { grid-column:1 / -1; grid-row:1; margin:0 calc(-1 * var(--editorial-gutter)); }
-}
 /* Uzun birleşik kelimeler (Almanca, Rusça) telefonda ekrandan taşmasın. */
 @media (max-width:640px) {
   .iona-brand :is(h1,h2,h3) { hyphens:auto; -webkit-hyphens:auto; hyphenate-limit-chars:13 5 5; overflow-wrap:break-word; }

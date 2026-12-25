@@ -33,7 +33,7 @@
 .scene-stage::after { content: ''; position: absolute; inset: 62% 0 0; background: linear-gradient(transparent, rgba(12, 20, 14, .72)); pointer-events: none; }
 .scene-intro, .scene-note, .scene-dusk, .scene-scroll { z-index: 1; }
 .iona-brand .scene-sub { margin: 0 0 1.25rem; font-size: 1.05rem; line-height: 1.6; color: #fff; }
-.scene-cta { display: inline-block; padding: .8rem 1.6rem; border-radius: 999px; background: #247335; color: #fff; font-weight: 600; transition: background-color .2s; }
+.scene-cta { display: inline-block; padding: .8rem 1.6rem; border-radius: 6px; background: #247335; color: #fff; font-weight: 600; transition: background-color .2s; }
 .scene-cta:hover { background: #1b5928; }
 .scene-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .iona-brand .scene-note { position: absolute; right: var(--editorial-gutter, 1.5rem); bottom: clamp(1.5rem, 5svh, 3.5rem); margin: 0; font-size: .75rem; color: rgba(255, 255, 255, .82); }
@@ -58,8 +58,18 @@
 .scene-inside::after { content: ''; position: absolute; inset: 0; background: linear-gradient(20deg, rgba(8, 9, 7, .8), transparent 48%); }
 .scene-inside h2 { position: absolute; z-index: 1; left: var(--editorial-gutter, 1.5rem); bottom: clamp(2rem, 8svh, 5rem); }
 .scene-pins { position: absolute; z-index: 1; left: var(--x); top: calc((100svh - var(--h)) / 2); width: var(--w); height: var(--h); margin: 0; padding: 0; list-style: none; }
-.scene-pin { position: absolute; display: flex; align-items: center; gap: .7rem; color: #fff; font-size: 1.05rem; font-weight: 600; text-shadow: 0 1px 10px #000; white-space: nowrap; }
-.scene-pin::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #ffc700; box-shadow: 0 0 0 6px rgba(255, 199, 0, .25); }
+.scene-pin { position: absolute; }
+.scene-pin button { display: flex; align-items: center; gap: .7rem; min-height: 44px; color: #fff; font-size: 1.05rem; font-weight: 600; text-shadow: 0 1px 10px #000; white-space: nowrap; }
+.scene-pin button::before { content: '+'; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #173d29; font-size: 1.25rem; line-height: 1; text-shadow: none; box-shadow: 0 0 0 7px rgba(255, 255, 255, .22); transition: transform .25s, background-color .25s, color .25s; }
+.scene-pin button:hover::before { box-shadow: 0 0 0 10px rgba(255, 255, 255, .22); }
+.scene-pin button[aria-expanded=true]::before { transform: rotate(45deg); background: #247335; color: #fff; }
+.scene-pin button:focus-visible, .scene-card-close:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 6px; }
+.scene-card { position: absolute; z-index: 2; right: var(--editorial-gutter, 1.5rem); top: 7rem; width: min(23rem, calc(100vw - 2.5rem)); padding: 1.6rem; border-radius: 10px; background: #173d29; color: #fff; }
+.scene-card[hidden] { display: none; }
+.iona-brand .scene-card h3 { margin: 0 0 .6rem; font-size: 1.5rem; color: #fff; }
+.iona-brand .scene-card p { margin: 0; line-height: 1.55; color: #eef4ee; }
+.iona-brand .scene-card .scene-card-spec { margin-top: 1rem; font-weight: 600; color: #b9dac5; }
+.scene-card-close { margin-top: 1rem; min-height: 40px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .pin-membrane { left: 30%; top: 30%; }
 .pin-mixer { left: 32%; top: 63%; }
 .pin-heating { left: 72%; top: 76%; }
@@ -73,8 +83,9 @@
   .iona-brand .scene-note { left: 1.25rem; right: auto; bottom: 1.4rem; }
   .scene-inside { --x: calc(50vw - var(--w) * .39); }
   .scene-inside h2 { left: 1.25rem; bottom: 11rem; }
-  .scene-pins { left: 1.25rem; top: auto; bottom: 2.2rem; width: auto; height: auto; display: grid; gap: .8rem; }
+  .scene-pins { left: 1.25rem; top: auto; bottom: 1.6rem; width: auto; height: auto; display: grid; gap: .3rem; }
   .scene-pin { position: static; }
+  .scene-card { inset: auto 1.25rem 1.5rem; width: auto; padding: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .scene-scroll::after { animation: none; } }
 /* Diğer dillerde başlık Türkçenin iki katı uzun; ilk karede kubbeye değmesin. */
@@ -83,3 +94,13 @@
   .scene-stage::after { inset: 45% 0 0; background: linear-gradient(transparent, rgba(12, 20, 14, .78) 45%); }
   .iona-brand .scene-sub { font-size: .95rem; line-height: 1.5; }
 }
+
+/* ── Üst şerit: sahneyle iç içe ───────────────────────────────────────── */
+.iona-brand #mobile-nav { background: rgba(255, 255, 255, .86); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); transition: background-color .35s, border-color .35s; }
+.iona-brand #mobile-nav .iona-brand-logo { transition: filter .35s; }
+.iona-brand.over-scene:not(:has(.mobile-nav-panel.is-open)) #mobile-nav { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.iona-brand.over-scene:not(:has(.mobile-nav-panel.is-open)) .desktop-nav-link { color: #14281b; }
+.iona-brand.scene-dark.over-scene:not(:has(.mobile-nav-panel.is-open)) #mobile-nav .iona-brand-logo { filter: brightness(0) invert(1); }
+.iona-brand.scene-dark.over-scene:not(:has(.mobile-nav-panel.is-open)) :is(.desktop-nav-link, .nav-lang-btn, #mobile-nav-toggle span) { color: #fff !important; }
+.iona-brand.scene-dark.over-scene:not(:has(.mobile-nav-panel.is-open)) .desktop-nav-link:is(:hover, [aria-current=page]) { box-shadow: inset 0 -2px 0 #fff; }
+.iona-brand.scene-dark.over-scene:not(:has(.mobile-nav-panel.is-open)) #mobile-nav > div > [data-i18n='nav.cta'] { background: #fff !important; color: #173d29 !important; }

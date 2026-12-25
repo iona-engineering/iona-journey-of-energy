@@ -2,6 +2,13 @@
 
 > No panel/dashboard tool is wired into this repo yet, so nothing here auto-flows anywhere — this file is maintained by hand until such a tool exists.
 
+## 2026-12-25 · Ana sayfa yenilendi
+
+- **Sinematik açılış:** kaydırdıkça gündüzden geceye geçilir, kubbeden çürütücünün içine girilir. İçerideki noktalara basınca ekipman bilgisi açılır.
+- **Üst şerit saydam:** açılış sahnesinde arka planla birleşir, gece beyaza döner.
+- **3D model kaldırıldı,** yerine gerçek saha fotoğraflı tesis turu geldi. Modeldeki bilgiler yalnız Türkçeydi, artık 7 dilde.
+- Turla aynı konuyu anlatan dört büyük kart kaldırıldı; anahtar teslim maddeleri Hakkımızda bölümüne taşındı.
+
 ## 2026-11-22 · Alt bilgi artık dört köşesi yuvarlak bir kart
 
 - Sayfa sonundaki koyu yeşil iletişim alanının yalnız üst köşeleri yuvarlaktı. Üstteki bölüm de yeşil olunca köşelerde o yeşil görünüyordu. Alan artık kenarlardan biraz içeride duran, dört köşesi yuvarlak bir kart. Böylece köşeleri her sayfada ve iki temada da aynı görünüyor.

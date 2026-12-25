@@ -1,4 +1,4 @@
-/* Same lazy-mount pattern as src/components/DigitalTwin/mount.jsx: no
+/* Lazy mount: no
    top-level React import here (this eagerly-loaded entry is referenced
    directly from index.html), React/ReactDOM/PhoneMockup only pulled in
    once the section is actually about to enter the viewport. */

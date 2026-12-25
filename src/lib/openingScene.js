@@ -16,18 +16,23 @@ export function initOpeningScene() {
   if (document.readyState === 'complete') loadRest();
   else window.addEventListener('load', loadRest, { once: true });
 
+  initNavOverScene(scene);
+  initPins(scene);
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   gsap.registerPlugin(ScrollTrigger);
   scene.classList.add('is-live');
   const $ = (s) => scene.querySelectorAll(s);
   const intro = scene.querySelector('.scene-intro');
+  const inside = scene.querySelector('.scene-inside');
+  inside.inert = true;
 
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: scene, start: 'top top', end: 'bottom bottom', scrub: 0.4,
-      onUpdate: ({ progress }) => { intro.inert = progress > 0.1; }
+      onUpdate: ({ progress }) => { intro.inert = progress > 0.1; inside.inert = progress < 0.74; }
     }
   });
   tl.to($('.scene-intro, .scene-note, .scene-scroll'), { autoAlpha: 0, duration: 8 }, 2)
@@ -48,4 +53,44 @@ export function initOpeningScene() {
     .from($('.scene-inside h2'), { autoAlpha: 0, y: 40, duration: 5 }, 76)
     .from($('.scene-pin'), { autoAlpha: 0, y: 16, duration: 4, stagger: 4 }, 80)
     .to({}, { duration: 6 }, 94);
+}
+
+/** Üst şerit sahnenin üstündeyken saydamdır; gökyüzü kararınca yazılar beyaza
+ *  döner, sahne bitince normal zeminine kavuşur. */
+function initNavOverScene(scene) {
+  const nav = document.getElementById('mobile-nav');
+  const { classList } = document.body;
+  const update = () => {
+    const { top, bottom, height } = scene.getBoundingClientRect();
+    const live = scene.classList.contains('is-live');
+    const progress = live ? -top / (height - innerHeight) : -top / height;
+    /* Durağan düzende yazılar şeridin altından geçer; orada zemin hemen geri gelir. */
+    classList.toggle('over-scene', bottom > nav.offsetHeight && (live || progress < 0.03));
+    classList.toggle('scene-dark', live && progress > 0.26);
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  requestAnimationFrame(update);
+}
+
+/** Çürütücü içindeki noktalar: metin tesis turundaki aynı ekipmandan gelir. */
+function initPins(scene) {
+  const card = scene.querySelector('.scene-card');
+  const pins = [...scene.querySelectorAll('[data-equip-ref]')];
+  let active = null;
+  const show = (pin) => {
+    active = pin;
+    pins.forEach((p) => p.setAttribute('aria-expanded', String(p === pin)));
+    card.hidden = !pin;
+    if (!pin) return;
+    const source = document.querySelector(`[data-equip="${pin.dataset.equipRef}"]`);
+    const [desc, spec] = source.querySelectorAll('p');
+    card.querySelector('h3').textContent = source.querySelector('summary').textContent.trim();
+    card.querySelector('.scene-card-desc').textContent = desc.textContent;
+    card.querySelector('.scene-card-spec').textContent = spec.textContent;
+  };
+  const close = () => { const pin = active; show(null); pin?.focus({ preventScroll: true }); };
+  pins.forEach((pin) => pin.addEventListener('click', () => show(pin === active ? null : pin)));
+  card.querySelector('.scene-card-close').addEventListener('click', close);
+  scene.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) close(); });
 }

@@ -43,9 +43,7 @@
 .iona-brand, .iona-brand :is(p, li, input, textarea, button, select, a, span, label, td, th) {
   font-family: 'DM Sans', Arial, sans-serif;
 }
-.iona-brand :is(h1, h2, h3, h4),
-.iona-brand #hero .hero-editorial-title,
-.iona-brand .hero-metric strong {
+.iona-brand :is(h1, h2, h3, h4) {
   font-family: 'Fustat', Arial, sans-serif;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -59,13 +57,6 @@
 .iona-brand :is(.hero-kicker, .font-label-caps) { letter-spacing: .12em; font-weight: 600; }
 .iona-brand .hero-kicker::before,
 .iona-brand span[aria-hidden='true'].rounded-full:is(.w-2, .w-1\.5, .w-2\.5) { display: none !important; }
-.iona-brand #hero .hero-kicker {
-  display: flex; align-items: center; gap: 12px;
-  color: var(--k-green); font-size: .72rem;
-}
-.iona-brand #hero .hero-kicker::after {
-  content: ''; order: -1; width: 28px; height: 2px; background: var(--k-green);
-}
 
 /* ── Gezinme ──────────────────────────────────────────────────────────── */
 .iona-brand #mobile-nav { background: #fffffff7; border-color: var(--k-rule); }
@@ -80,22 +71,6 @@
 .iona-brand :is(.hero-editorial-cta, a.rounded-full, button.rounded-full):not(.twin-structure-nav button):not([class*='w-2']):not([aria-label]) { border-radius: 6px; }
 
 /* ── Hero ─────────────────────────────────────────────────────────────── */
-.iona-brand #hero { background: var(--k-neutral); }
-.iona-brand #hero::before, .iona-brand #hero::after { display: none !important; }
-.iona-brand #hero .hero-editorial-title { color: var(--k-ink); font-weight: 700; letter-spacing: -0.035em; }
-.iona-brand #hero .hero-editorial-sub { color: var(--k-muted); }
-.iona-brand #hero .hero-model-caption { color: var(--k-muted); }
-.iona-brand .hero-metrics {
-  background: #fff; border: 0; border-top: 2px solid var(--k-green);
-  box-shadow: none; border-radius: 0;
-}
-.iona-brand .hero-metric { background: transparent !important; box-shadow: none !important; }
-.iona-brand .hero-metric > span { color: var(--k-green); font-family: 'DM Sans', sans-serif; font-weight: 600; }
-.iona-brand #hero .hero-metric strong { color: var(--k-ink); font-size: clamp(1.1rem, 1.55vw, 1.4rem); letter-spacing: -0.015em; word-spacing: -0.05em; font-variant-numeric: normal; text-align: left; }
-.iona-brand .hero-metric p { color: var(--k-muted); }
-.iona-brand .twin-structure-nav { background: #fff; border-color: var(--k-rule); border-radius: 8px; }
-.iona-brand .twin-structure-nav button { border-radius: 6px; }
-.iona-brand .twin-structure-nav button[aria-pressed=true] { background: var(--k-green); border-color: var(--k-green); }
 
 /* ── Koyu yüzeyler: Koyu Yeşil + halka motifi ─────────────────────────── */
 .iona-brand :is(.ionaflux-titanium-bg, .bg-zinc-950, .bg-\[\#0e1210\], .bg-black) {
@@ -158,7 +133,7 @@
 .iona-brand #site-footer a[href='#'] { display: none; }
 
 /* Canlı veritabanındaki eski tema kaydı (theme: cta/accent #ff751f, brand
-   #22703c) themeVars.js ile <style> enjekte edip bu renkleri eziyordu.
+   #22703c) themeVars.js ile \3c style> enjekte edip bu renkleri eziyordu.
    Kurumsal kimlik renkleri sabit: yüksek özgüllük + !important. */
 html:root:root {
   --brand: #247335 !important;

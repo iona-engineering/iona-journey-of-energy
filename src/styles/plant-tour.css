@@ -1,0 +1,51 @@
+/* Tesis turu — ana sayfada sinematik açılıştan sonraki bölüm. */
+.iona-brand.editorial-home > #tesis-turu { padding: clamp(4.5rem, 9vw, 8rem) var(--editorial-gutter, 1.5rem); background: var(--k-neutral); color: var(--k-ink); }
+#tesis-turu > * { max-width: 1440px; margin-inline: auto; }
+.tour-head { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1rem 4rem; align-items: end; }
+.iona-brand .tour-head h2 { margin: 0; font-size: clamp(2.2rem, 4.6vw, 4.4rem); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.iona-brand .tour-head p { margin: 0; max-width: 44ch; font-size: 1.05rem; color: var(--k-muted); }
+.tour-tabs { display: none; }
+#tesis-turu.is-live .tour-tabs { display: flex; margin-top: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid #c9d5c9; overflow-x: auto; scrollbar-width: none; }
+.tour-tabs::-webkit-scrollbar { display: none; }
+.tour-tabs button { flex: 1 0 auto; display: flex; align-items: center; gap: .75rem; padding: 1.1rem 1.5rem 1.1rem 0; font-size: 1.05rem; font-weight: 600; color: var(--k-muted); text-align: left; white-space: nowrap; box-shadow: inset 0 -3px 0 transparent; transition: color .2s, box-shadow .2s; }
+.tour-tabs button:hover { color: var(--k-ink); }
+.tour-tabs button[aria-selected=true] { color: var(--k-green); box-shadow: inset 0 -3px 0 var(--k-green); }
+.tour-step { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid currentColor; font-size: .9rem; }
+.tour-tabs button[aria-selected=true] .tour-step { background: var(--k-green); border-color: var(--k-green); color: #fff; }
+.tour-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-top: 2.5rem; }
+.tour-panel[hidden] { display: none; }
+.tour-photo { height: clamp(420px, 70svh, 680px); border-radius: 10px; overflow: hidden; background: #d9e2d8; }
+.tour-photo img { width: 100%; height: 100%; object-fit: cover; }
+.iona-brand .tour-body h3 { margin: 0; font-size: clamp(1.8rem, 2.8vw, 2.7rem); line-height: 1.1; }
+.iona-brand .tour-desc { margin: .9rem 0 1.6rem; max-width: 52ch; font-size: 1.05rem; color: var(--k-muted); }
+.tour-body details { border-top: 1px solid #c9d5c9; }
+.tour-body details:last-of-type { border-bottom: 1px solid #c9d5c9; }
+.tour-body summary { display: flex; justify-content: space-between; align-items: center; min-height: 58px; font-size: 1.15rem; font-weight: 600; cursor: pointer; list-style: none; }
+.tour-body summary::-webkit-details-marker { display: none; }
+.tour-body summary::after { content: '+'; font-size: 1.6rem; font-weight: 400; color: var(--k-green); transition: transform .25s; }
+.tour-body details[open] summary { color: var(--k-green); }
+.tour-body details[open] summary::after { transform: rotate(45deg); }
+.iona-brand .tour-body details p { margin: 0 2.5rem .7rem 0; color: var(--k-ink); }
+.iona-brand .tour-body details .tour-spec { padding-bottom: 1.1rem; margin-bottom: 0; font-size: .95rem; font-weight: 600; color: var(--k-green); }
+.tour-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.6rem; padding: 0 1.4rem; border-radius: 6px; background: var(--k-green); color: #fff; font-weight: 600; transition: background-color .2s; }
+.tour-link:hover { background: #1d5f2b; }
+#tesis-turu :is(button, summary, a):focus-visible { outline: 3px solid var(--k-green); outline-offset: 3px; }
+
+.about-points { max-width: 1440px; margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; }
+.about-points a { padding: 1.4rem 0; border-top: 2px solid var(--k-green); }
+.about-points strong { display: block; font-family: Fustat, Arial, sans-serif; font-size: 1.35rem; line-height: 1.25; color: var(--k-ink); }
+.about-points span { display: block; margin-top: .35rem; color: var(--k-muted); }
+.about-points a:hover strong { color: var(--k-green); }
+
+@media (max-width: 899px) {
+  .tour-head, .tour-panel, .about-points { grid-template-columns: minmax(0, 1fr); }
+  .tour-panel { gap: 1.6rem; padding-top: 1.5rem; }
+  .tour-photo { height: auto; aspect-ratio: 4 / 3; }
+  .tour-tabs button { flex: none; padding-right: 1.75rem; }
+  .about-points a { padding: 1.1rem 0; border-top-width: 1px; }
+}
+/* Hakkımızda: maddelerin altına binen çizim ve köşesi kesilen fotoğraf altı yazısı. */
+.iona-brand.editorial-home #about-teaser .engineering-panel p { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.iona-brand.editorial-home #about-teaser .engineering-panel { border-radius: 0; overflow: visible; }
+/* Sahne ve tur, üst şeritteki logo ile aynı kenardan başlar. */
+@media (min-width: 768px) { #scene, #tesis-turu { --editorial-gutter: 5rem; } }

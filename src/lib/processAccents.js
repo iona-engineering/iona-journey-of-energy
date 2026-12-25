@@ -16,7 +16,6 @@ export function initProcessAccents() {
   };
   const cycle = `<path d="M-30 140h85q35 0 35-35v-5a65 65 0 0 1 130 0v5q0 35 35 35h95"/><path class="process-warm" d="M-30 166h85q61 0 61-61v-5a39 39 0 0 1 78 0v5q0 61 61 61h95"/><circle cx="90" cy="105" r="5" fill="currentColor"/><circle class="process-warm" cx="220" cy="105" r="5" fill="currentColor"/>`;
   const reactor = `<ellipse cx="154" cy="70" rx="77" ry="24"/><path d="M77 70v90c0 33 154 33 154 0V70M77 125h-42v55H0M231 128h40q15 0 15-15V60h34"/><ellipse cx="154" cy="160" rx="77" ry="24"/><path class="process-warm" d="M100 70q54-74 108 0M154 105v40m-25-16 50 0"/><circle cx="285" cy="100" r="7"/><path class="process-pulse" d="M231 128h40q15 0 15-15V60h34"/>`;
-  diagrams['about-teaser'] = reactor;
   diagrams['biogaz-hesaplayici'] = reactor;
   diagrams['solutions'] = cycle;
   diagrams['partners'] = `<defs><linearGradient id="iona-field-curve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d9937"/><stop offset="1" stop-color="#ffc700"/></linearGradient></defs><path d="M40 -20C70 95 210 95 280 240" stroke="url(#iona-field-curve)" stroke-width="5" stroke-linecap="round"/>`;

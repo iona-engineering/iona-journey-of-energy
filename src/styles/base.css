@@ -690,18 +690,6 @@ html {
    `#hero-copy h1 { font-size: 68px }` bump is gone too — the h1 is sized
    by its own Tailwind classes now (text-5xl lg:text-6xl), and that
    leftover ID-selector rule would have outranked them on specificity. */
-#hero {
-    display: block;
-    min-height: 0;
-    padding-top: 120px;
-    /* Phase 87: MNBAQ-brutalist pivot — pure white, fixed regardless of
-       the site's light/dark toggle. Same "ignores the toggle on purpose"
-       pattern as the fixed-dark IonaFlux section elsewhere on this page;
-       this section just picks the opposite fixed pole (always light) for
-       the same reason: a deliberate editorial look, not the themed rest
-       of the site. */
-    background: #ffffff;
-}
 
 /* text-headline-md sitewide mobile scale-down. The token ships one fixed
    size (32px, see tailwind.config.js fontSize.headline-md) reused for
@@ -747,10 +735,6 @@ html {
    just returning for a different reason. pan-y keeps vertical scroll
    passing through unconditionally (taps for structure-selection are
    unaffected by touch-action). */
-#iona-digital-twin-root {
-    background: transparent;
-    touch-action: pan-y;
-}
 
 /* Phase 87: MNBAQ brutalist pivot. #hero is now a fixed-appearance
    section like IonaFlux's fixed-dark one — pure white/black regardless
@@ -2731,19 +2715,3 @@ html {
 /* Yavaş bağlantıda 3D yerine gösterilen poster (src/components/DigitalTwin/mount.jsx,
    renderLitePoster). .twin-viewport sınıfı sayesinde yüksekliği gerçek 3D alanıyla
    aynı kurallardan gelir; poster sağa yaslanır, çünkü masaüstünde model sağda. */
-#hero .twin-lite { position: relative; overflow: hidden; }
-#hero .twin-lite picture, #hero .twin-lite img { display: block; width: 100%; height: 100%; }
-#hero .twin-lite img { object-fit: cover; object-position: right center; }
-#hero .twin-lite-button {
-  position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .7rem 1.25rem; min-height: 44px;
-  border: 1px solid #dde6dc; border-radius: 999px;
-  background: rgba(255, 255, 255, .92); color: #247335;
-  font: 500 .875rem/1 inherit; cursor: pointer; white-space: nowrap;
-  box-shadow: 0 6px 20px rgba(32, 46, 37, .12);
-  transition: background .2s, color .2s;
-}
-#hero .twin-lite-button:hover, #hero .twin-lite-button:focus-visible { background: #247335; color: #fff; }
-#hero .twin-lite-button .material-symbols-outlined { font-size: 1.15rem; }
-@media (min-width: 768px) { #hero .twin-lite-button { left: auto; right: 2rem; transform: none; } }

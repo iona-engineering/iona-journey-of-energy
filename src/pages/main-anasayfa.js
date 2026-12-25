@@ -1,5 +1,5 @@
-import { initHeroViewport } from '../lib/heroViewport.js';
 import { initOpeningScene } from '../lib/openingScene.js';
+import { initPlantTour } from '../lib/plantTour.js';
 
 
 import { gsap } from 'gsap';
@@ -27,26 +27,7 @@ initMobileNav();
 initParallax();
 
 
-/* The hero copy's show/hide is driven from the 3D scene, not from this file:
-   GltfTwinScene owns the `selected` state and broadcasts it as `twinlevelchange`
-   (level 0 = overview, 1 = a structure is selected). This listener is the whole
-   DOM side of that contract — it flips one class, and CSS runs the slide-out.
-
-   `inert` has to track the same flag: once the copy has slid out it is still in
-   the layout (that is what keeps the model column from resizing mid-transition,
-   see brand-system.css), so without this it stays keyboard-focusable while
-   invisible and tabbing lands on a heading nobody can see. */
-function initHeroTwin() {
-  const copy = document.getElementById('hero-copy');
-  if (!copy) return;
-  document.addEventListener('twinlevelchange', (e) => {
-    const inspecting = e.detail.level !== 0;
-    document.getElementById('hero').classList.toggle('is-inspecting', inspecting);
-    copy.inert = inspecting;
-  });
-}
-initHeroTwin();
-initHeroViewport();
+initPlantTour();
 
 function initHeroReveal() {
   const lines = gsap.utils.toArray('.js-reveal-line');
@@ -116,23 +97,3 @@ function initAccordion() {
   }));
 }
 initAccordion();
-
-function initServiceStack() {
-  const rows = [...document.querySelectorAll('.services-exhibit-row')];
-  let frame;
-  const measure = () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => rows.forEach((row, i) => {
-      row.classList.toggle('stack-too-tall', row.scrollHeight + 116 + i * 12 > innerHeight);
-    }));
-  };
-  const observer = new ResizeObserver(measure);
-  rows.forEach(row => observer.observe(row));
-  window.addEventListener('resize', measure, { passive: true });
-  measure();
-}
-initServiceStack();
-
-
-
-

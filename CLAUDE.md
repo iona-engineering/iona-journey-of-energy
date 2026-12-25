@@ -4,7 +4,7 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 
 ## What this project is
 
-**IONA Journey of Energy** — the user's active/primary IONA site. Multi-page static build: Vite 7 + vanilla JS (no framework) for the public pages, `three` + `gsap` for the 3D/motion, a small React island (`src/components/Admin/`) for the `/admin.html` content editor only. Not a SPA — every page is a real `.html` file.
+**IONA Journey of Energy** — the user's active/primary IONA site. Multi-page static build: Vite 7 + vanilla JS (no framework) for the public pages, `gsap` for motion, a small React island (`src/components/Admin/`) for the `/admin.html` content editor only. Not a SPA — every page is a real `.html` file.
 
 - Lives at a Windows-mounted path (`/mnt/c/...`) under WSL — expect slower file I/O than a native-fs project. `vite.config.js` already sets `watch: { usePolling: true }` to work around drvfs not firing inotify events. If dev server feels laggy, that's expected, not a bug.
 - Dev: `npm run dev` → `http://localhost:5173`
@@ -30,16 +30,17 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 
 ## Opening scene (2026-12-25)
 
-- `index.html` starts with `#scene` (scroll-driven day → night → inside the digester); the Digital Twin `#hero` comes after it. Motion: `src/lib/openingScene.js`; layout: `src/styles/opening-scene.css`; layers: `public/images/sahne/`.
+- `index.html` starts with `#scene` (scroll-driven day → night → inside the digester); the plant tour comes after it. Motion: `src/lib/openingScene.js`; layout: `src/styles/opening-scene.css`; layers: `public/images/sahne/`.
 - The layers share one 16:9 frame and must stay pixel-aligned (day/night, with/without plant). Replace them as a set, never one alone. `tesis-*` and `curutucu-ici` are 2400 px on purpose (full-bleed), an exception to the 1800 px rule below.
 - The exterior plant is AI-generated, not an IONA project: keep the `home.scene.note` line visible as long as it is used. The interior is a real site photo, extended to 16:9.
 - `prefers-reduced-motion` (and no JS) shows two static frames; `.is-live` turns the scroll version on.
 
-## 3D models
+## Plant tour (2026-12-25)
 
-- Only **one** page runs WebGL: `index.html`'s hero Digital Twin (`src/components/DigitalTwin/`). `teknoloji.html`'s 3-machine showcase was removed on 2026-09-19 (IONA delivers plants, not equipment) — its sources sit in `.backups/removed-services-3d/`. Don't reintroduce Three.js on other pages without a reason.
-- The hero loads `iona-tesis-3d.draco.glb` (~0.7 MB). Its URL is resolved by `src/lib/modelAssets.js`, not hardcoded: with `VITE_MODEL_BUCKET` set it comes from Supabase Storage's CDN, otherwise from `public/models/`. **The local copy must stay** — it's the fallback when the remote one fails (`fallBackToLocalModel` in `GltfTwinScene.jsx`), so a dead CDN never leaves the hero empty.
-- `npm run model:build` rebuilds the GLB from source; `npm run model:upload` pushes it to Storage. Upload needs `SUPABASE_SERVICE_ROLE_KEY` in `.env` — that key bypasses RLS entirely, so it must never carry a `VITE_` prefix or reach client code.
+- `#tesis-turu` on `index.html` replaced the WebGL Digital Twin: five units, eleven pieces of equipment, real site photos, all 7 languages (`home.tour.*`). Behaviour: `src/lib/plantTour.js`; styles: `src/styles/plant-tour.css`.
+- The pins inside `#scene` read their text from the tour's `[data-equip]` nodes. Edit the copy once, there.
+- There is no WebGL and no Three.js on the site any more. The old model, its build scripts and assets are in git history before this date. Don't reintroduce it without a reason.
+- The top bar is transparent while `#scene` is under it (`body.over-scene`, `body.scene-dark`, set in `openingScene.js`).
 
 ## Images
 
@@ -47,7 +48,6 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 - Conversion (no cwebp/ImageMagick/ffmpeg on this box; Pillow lives in the 3D venv):
   `~/.iona-3d/.venv/bin/python` → `ImageOps.exif_transpose(im)` then `im.save(dst, 'WEBP', quality=82, method=6)`.
   **`exif_transpose` is not optional** — phone photos carry an EXIF rotation flag that WebP does not preserve, so skipping it publishes sideways images.
-- Photos are referenced from two places, and a rename has to cover both: `<img src>` in the `.html` files, **and** `/images/equipment/*.webp` inside `GltfTwinScene.jsx` (the Digital Twin's detail cards) plus one `bannerImage` in `src/i18n.js`. A grep over `*.html` alone will miss 17 references.
 - **Photos have mobile variants** (2026-12-05): `<name>-800w.webp` / `<name>-1200w.webp` next to the original, wired up with `srcset` + `sizes` on the `<img>`. Run `python3 scripts/responsive_images.py` after adding a photo — it's idempotent. A rename must also cover the `srcset` attribute and the variant files.
 - **Never set an `<img>`'s image with `el.src = …`.** With `srcset` present the browser ignores `src`, so the change silently doesn't show. Use `setImgSrc(el, url)` from `src/lib/imgSrc.js` (it drops `srcset`/`sizes` first) and `canonicalImgSrc(el)` to read the full-size URL — `currentSrc` returns whichever variant the browser picked.
 
@@ -79,10 +79,7 @@ This file holds rules that don't change. Long version + reasoning lives in `AGEN
 
 - **Visitor pages never load `@supabase/supabase-js`.** They use `src/lib/supabaseLite.js`, a ~2 KB fetch wrapper over PostgREST that mimics the chain syntax actually used (`from().select().in()/.eq().maybeSingle()`, `insert()`, `insert().select().single()`). The full client (`supabaseClient.js`) is only for the admin app. If a visitor page needs a new query shape, extend supabaseLite — importing `supabaseClient.js` from `i18n.js`, `quoteModal.js` or a `src/pages/main-*.js` puts ~217 KB back on every page. Check with `grep -l GoTrueClient dist/assets/*.js` → only `AdminApp-*.js` should match.
 - **Railway region is `ams` (Amsterdam)** since 2026-12-05 — it was `iad` (Virginia), which alone cost ~450 ms of TTFB for Turkish visitors (HTML TTFB went ~570 ms → ~100 ms). Don't move it back to a US region. Railway's own edge CDN (`cdn` setting) was tried with `htmlCaching: force` and never returned a HIT behind Cloudflare, so it is **off**; HTML is not edge-cached anywhere, and doesn't need to be — Cloudflare-cached static files arrive in ~80–100 ms, so uncached HTML at ~100–200 ms is already near the floor.
-- `client-*.js` in `dist/assets` is **react-dom**, not Supabase — it's pulled in lazily by the 3D hero (which mounts on mobile and desktop alike, when it scrolls near the viewport).
-- **Lite hero** (2026-12-05): on Save-Data, `effectiveType` 2g/3g, `deviceMemory` ≤ 2 or `prefers-reduced-data`, `mount.jsx` shows a static render of the scene (`public/images/hero/twin-poster-{desktop,mobile}.webp`, ~60 KB) with a "Load 3D model" button instead of downloading ~3 MB of 3D. Force it with `?lite3d=1`. Safari/Firefox don't expose connection info, so they always get the full 3D. Regenerate the posters with `scripts/render-twin-poster.mjs` when the model or camera framing changes.
-- **Every `useGLTF` call must pass `DRACO_DECODER_PATH`** (`/draco/`). Without it drei silently fetches the decoder from `www.gstatic.com` — an extra third-party connection on every visit (the two mixer GLBs did this until 2026-12-05).
-- Fonts ship as `.woff2` (preloaded) with the old `.woff` kept as a CSS fallback. The 3D hero's environment map is `hdri/studio_small_03_512.hdr` (422 KB, was the 1.6 MB 1k file) and the Concrete034 maps are WebP.
+- Fonts ship as `.woff2` (preloaded) with the old `.woff` kept as a CSS fallback.
 
 ## Verifying the SEO skeleton
 
