@@ -196,3 +196,7 @@ html:root:root {
 .iona-brand #etki-hero { min-height: 0; padding-bottom: clamp(3rem, 6vw, 5.5rem); }
 @media (min-width: 901px) { .iona-brand .partner-tile:nth-child(6) { grid-column: 1 / -1; } }
 .iona-brand .ionaflux-demo-badge { background: #fff; color: #173d29; border-color: #b9dac5; box-shadow: none; animation: none; }
+/* Telefon maketi React ile sonradan gelir; yeri baştan ayrılır, sayfa zıplamaz. */
+#ionaflux-phone-mockup-root { min-height: 592px; }
+@media (min-width: 1024px) { #ionaflux-phone-mockup-root { min-height: 772px; } }
+@media (min-width: 1280px) { #ionaflux-phone-mockup-root { min-height: 848px; } }

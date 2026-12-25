@@ -81,6 +81,8 @@
   .scene-intro { right: 1.25rem; left: 1.25rem; bottom: 3.6rem; }
   .scene-scroll { display: none !important; }
   .iona-brand .scene-note { left: 1.25rem; right: auto; bottom: 1.4rem; }
+  /* JS sahneyi canlandırınca karartma yer değiştirmesin. */
+  #scene:not(.is-live) .scene-stage::after { inset: 45svh 0 auto; height: 55svh; }
   /* Hareketsiz görünümde not düğmenin üstüne biniyordu. */
   #scene:not(.is-live) .scene-intro { bottom: calc(100svh + 4rem); }
   #scene:not(.is-live) .scene-note { bottom: calc(100svh + 1.4rem); }
