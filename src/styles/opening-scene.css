@@ -76,7 +76,7 @@
 
 @media (max-width: 767px) {
   /* Dar ekranda kadraj büyük kubbeye kayar. */
-  #scene { --x: calc(50vw - var(--w) * var(--fx)); }
+  #scene { --x: clamp(100vw - var(--w), 50vw - var(--w) * var(--fx), 0px); }
   .iona-brand .scene-title { font-size: clamp(2.3rem, 11.5vw, 3.6rem); }
   .scene-intro { right: 1.25rem; left: 1.25rem; bottom: 3.6rem; }
   .scene-scroll { display: none !important; }
@@ -86,7 +86,7 @@
   /* Hareketsiz görünümde not düğmenin üstüne biniyordu. */
   #scene:not(.is-live) .scene-intro { bottom: calc(100svh + 4rem); }
   #scene:not(.is-live) .scene-note { bottom: calc(100svh + 1.4rem); }
-  .scene-inside { --x: calc(50vw - var(--w) * .39); }
+  .scene-inside { --x: clamp(100vw - var(--w), 50vw - var(--w) * .39, 0px); }
   .scene-inside h2 { left: 1.25rem; bottom: 11rem; }
   .scene-pins { left: 1.25rem; top: auto; bottom: 1.6rem; width: auto; height: auto; display: grid; gap: .3rem; }
   .scene-pin { position: static; }
@@ -131,3 +131,22 @@
 #scene, #scene * { -webkit-user-select: none; user-select: none; }
 #scene ::selection { background: transparent; }
 #scene img { -webkit-user-drag: none; }
+
+/* ── Yan çevrilmiş telefon ────────────────────────────────────────────────
+   343-430px yükseklik: tek satır başlık ufkun üstüne, düğme alta sığar. */
+@media (max-height: 500px) and (orientation: landscape) {
+  #scene { --y: 0px; }
+  .scene-stage { min-height: 0; }
+  .scene-heading, .scene-dusk { top: 5.4rem; }
+  #scene .scene-stage::after { inset: 66% 0 0; height: auto; background: linear-gradient(transparent, rgba(12, 20, 14, .6)); }
+  .scene-kicker, .iona-brand .scene-sub, .scene-scroll { display: none !important; }
+  .iona-brand #scene :is(.scene-title, .scene-dusk h2) { max-width: none; font-size: clamp(1.3rem, 4.4vw, 2.3rem); }
+  .iona-brand .scene-dusk p { margin-top: .5rem; max-width: 62ch; font-size: .85rem; line-height: 1.45; }
+  .scene-intro { bottom: 1.1rem; }
+  .iona-brand .scene-note { left: auto; right: 1.25rem; bottom: 1.1rem; }
+  .iona-brand .scene-inside h2 { font-size: 1.7rem; }
+  .scene-card { inset: 5.2rem 1.25rem auto auto; width: min(23rem, 52vw); max-height: calc(100svh - 6rem); overflow-y: auto; padding: 1rem 1.2rem; }
+  .iona-brand .scene-card p { font-size: .9rem; }
+  .iona-brand .scene-card h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+  .iona-brand .scene-card .scene-card-spec, .scene-card-close { margin-top: .5rem; }
+}

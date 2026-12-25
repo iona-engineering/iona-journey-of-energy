@@ -197,3 +197,9 @@ html:root:root {
 @media (min-width: 1280px) { #ionaflux-phone-mockup-root { min-height: 848px; } }
 /* Hakkımızda: doğrulanmamış rakam kartları kalktı; solda misyon, sağda fotoğraf ve değerler. */
 @media (min-width: 601px) { .iona-brand .editorial-bento .bento-card-media { grid-column: span 2; } }
+
+/* Menü: yedi bağlantı küçük telefonda kenara dayanmadan, mümkünse tek ekrana sığsın. */
+@media (max-width: 1279px) {
+  .iona-brand .mobile-nav-link { font-size: clamp(1.6rem, min(9vw, 5.4svh), 3.2rem) !important; line-height: 1.15; }
+  .iona-brand .mobile-nav-panel-inner { padding-top: 104px; }
+}
